@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B192C" />
+  <title>Welding Works | BEAVER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="project-gallery-page" data-project="welding">
+  <header class="project-page-header">
+    <div class="container project-page-header-inner">
+      <a class="project-page-brand" href="../index.html" aria-label="BEAVER home" data-page-i18n-aria-label="home">
+        <span class="project-page-brand-name">BEAVER<span class="wordmark-dot"></span></span>
+        <span class="project-page-brand-sub" data-page-i18n="brandSub">Contracting, Marine Services &amp; Supplies</span>
+      </a>
+      <div class="lang-pill" role="group" aria-label="Language Switcher" data-page-i18n-aria-label="languageSwitcher">
+        <button type="button" class="lang-opt active" data-page-language="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-opt" data-page-language="ar" aria-pressed="false">عربي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container project-page-main">
+    <div class="project-page-topline">
+      <a id="projectBackLink" class="project-page-back" href="../index.html#projects">
+        <span class="rtl-flip" aria-hidden="true">&larr;</span>
+        <span data-page-i18n="backToProjects">All projects</span>
+      </a>
+      <span id="projectReference" class="project-page-reference">PROJECT FILE</span>
+    </div>
+
+    <section id="projectShowcase" class="project-showcase">
+      <div class="project-showcase-copy">
+        <div class="project-showcase-kicker">
+          <span class="project-showcase-dot"></span>
+          <span data-page-i18n="galleryKicker">Project Archive</span>
+        </div>
+        <h1 id="projectPageTitle">Loading project...</h1>
+        <p id="projectPageDescription" class="project-showcase-description"></p>
+        <div class="project-showcase-meta">
+          <span class="project-showcase-meta-label" data-page-i18n="photoCollection">PHOTO COLLECTION</span>
+          <span id="projectPhotoCount" class="project-showcase-count"></span>
+        </div>
+      </div>
+      <div id="projectShowcaseCover" class="project-showcase-cover" hidden>
+        <button id="projectCoverOpen" class="project-showcase-image-button" type="button" aria-label="View featured project photo">
+          <img id="projectCoverImage" src="" alt="" />
+          <span id="projectCoverCaption" class="project-cover-caption">Photo 01</span>
+        </button>
+        <button id="projectCoverPrev" class="project-cover-nav project-cover-prev" type="button" data-page-i18n-aria-label="previousPhoto" aria-label="Previous photo">
+          <span aria-hidden="true">&larr;</span>
+        </button>
+        <button id="projectCoverNext" class="project-cover-nav project-cover-next" type="button" data-page-i18n-aria-label="nextPhoto" aria-label="Next photo">
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="projectPageStatus" class="project-page-status" role="status" hidden>
+      <strong id="projectPageStatusTitle"></strong>
+      <span id="projectPageStatusMessage"></span>
+    </div>
+    <section id="projectPhotoSection" class="project-photo-section" hidden>
+      <div class="project-photo-section-heading">
+        <div>
+          <span class="project-photo-section-kicker" data-page-i18n="onSitePhotos">ON SITE</span>
+          <h2 data-page-i18n="projectPhotos">Project photographs</h2>
+        </div>
+        <span class="project-photo-section-rule" aria-hidden="true"></span>
+      </div>
+      <div id="projectPhotoGrid" class="project-photo-grid"></div>
+    </section>
+  </main>
+
+  <footer class="project-page-footer">
+    <div class="container">
+      <span>BEAVER<span class="wordmark-dot"></span></span>
+      <span data-page-i18n="footerLine">Contracting, Marine Services &amp; Supplies · Alexandria, Egypt</span>
+    </div>
+  </footer>
+
+  <dialog id="projectLightbox" class="project-lightbox" aria-label="Project photo preview" data-page-i18n-aria-label="photoPreview">
+    <button type="button" class="project-lightbox-close" data-lightbox-close data-page-i18n-aria-label="closePhoto" aria-label="Close photo">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <div class="project-lightbox-stage">
+      <button type="button" class="project-lightbox-nav project-lightbox-prev" data-lightbox-prev data-page-i18n-aria-label="previousPhoto" aria-label="Previous photo">
+        <span aria-hidden="true">&larr;</span>
+      </button>
+      <img id="projectLightboxImage" src="" alt="" />
+      <button type="button" class="project-lightbox-nav project-lightbox-next" data-lightbox-next data-page-i18n-aria-label="nextPhoto" aria-label="Next photo">
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+    <span id="projectLightboxCounter" class="project-lightbox-counter" dir="ltr" aria-live="polite"></span>
+  </dialog>
+
+  <script src="project-gallery.js"></script>
+</body>
+</html>

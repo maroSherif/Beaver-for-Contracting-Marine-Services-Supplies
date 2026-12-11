@@ -1,0 +1,314 @@
+const projectPageTranslations = {
+  en: {
+    brandSub: "Contracting, Marine Services & Supplies",
+    home: "BEAVER home",
+    languageSwitcher: "Language Switcher",
+    backToProjects: "All projects",
+    galleryKicker: "Project archive",
+    photoCollection: "PHOTO COLLECTION",
+    onSitePhotos: "ON SITE",
+    projectPhotos: "More from this project",
+    projectFile: "PROJECT FILE",
+    photoPreview: "Project photo preview",
+    closePhoto: "Close photo",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    photoLabel: "Photo",
+    photoCount: (count) => `${new Intl.NumberFormat("en-US").format(count)} project ${count === 1 ? "photo" : "photos"}`,
+    notFoundTitle: "Project not found",
+    notFoundMessage: "This project folder is unavailable. Return to the projects section to choose another folder.",
+    footerLine: "Contracting, Marine Services & Supplies · Alexandria, Egypt",
+    liningTitle: "Canal Lining Works",
+    liningDescription: "Concrete canal lining and rehabilitation works.",
+    sandblastingTitle: "Sandblasting & Painting Works",
+    sandblastingDescription: "Surface preparation and protective coating works.",
+    weldingTitle: "Welding Works",
+    weldingDescription: "Marine and industrial welding work.",
+  },
+  ar: {
+    brandSub: "للمقاولات والخدمات البحرية والتوريدات",
+    home: "الصفحة الرئيسية لبيفر",
+    languageSwitcher: "اختيار اللغة",
+    backToProjects: "العودة إلى المشروعات",
+    galleryKicker: "أرشيف المشروع",
+    photoCollection: "مجموعة الصور",
+    onSitePhotos: "من موقع العمل",
+    projectPhotos: "صور أخرى من المشروع",
+    projectFile: "ملف المشروع",
+    photoPreview: "معاينة صورة المشروع",
+    closePhoto: "إغلاق الصورة",
+    previousPhoto: "الصورة السابقة",
+    nextPhoto: "الصورة التالية",
+    photoLabel: "صورة",
+    photoCount: (count) => `${new Intl.NumberFormat("ar-EG").format(count)} ${count === 1 ? "صورة للمشروع" : count < 11 ? "صور للمشروع" : "صورة للمشروع"}`,
+    notFoundTitle: "المشروع غير موجود",
+    notFoundMessage: "مجلد المشروع المطلوب غير متاح. ارجع إلى قسم المشروعات لاختيار مجلد آخر.",
+    footerLine: "للمقاولات والخدمات البحرية والتوريدات · الإسكندرية، مصر",
+    liningTitle: "أعمال تبطين الترع",
+    liningDescription: "أعمال تبطين الترع بالخرسانة وإعادة تأهيلها.",
+    sandblastingTitle: "أعمال الترميل والدهان",
+    sandblastingDescription: "تجهيز الأسطح وأعمال الدهانات الواقية.",
+    weldingTitle: "أعمال اللحام",
+    weldingDescription: "أعمال اللحام البحرية والصناعية.",
+  }
+};
+
+const projectPageData = {
+  lining: {
+    reference: "01",
+    titleKey: "liningTitle",
+    descriptionKey: "liningDescription",
+    imageFolder: "Lining works",
+    imageNumbers: Array.from({ length: 23 }, (_, index) => index + 1)
+  },
+  sandblasting: {
+    reference: "02",
+    titleKey: "sandblastingTitle",
+    descriptionKey: "sandblastingDescription",
+    imageFolder: "Sandblasting and painting works",
+    imageNumbers: Array.from({ length: 79 }, (_, index) => index + 1)
+  },
+  welding: {
+    reference: "03",
+    titleKey: "weldingTitle",
+    descriptionKey: "weldingDescription",
+    imageFolder: "Welding works",
+    imageNumbers: Array.from({ length: 4 }, (_, index) => index + 1)
+  }
+};
+
+const projectPageParams = new URLSearchParams(window.location.search);
+let activeProjectPageLanguage = projectPageParams.get("lang") === "ar" ? "ar" : "en";
+const projectKey = document.body.dataset.project || projectPageParams.get("project");
+const project = Object.prototype.hasOwnProperty.call(projectPageData, projectKey) ? projectPageData[projectKey] : null;
+const projectTitle = document.getElementById("projectPageTitle");
+const projectDescription = document.getElementById("projectPageDescription");
+const projectReference = document.getElementById("projectReference");
+const projectPhotoCount = document.getElementById("projectPhotoCount");
+const projectPageStatus = document.getElementById("projectPageStatus");
+const projectPageStatusTitle = document.getElementById("projectPageStatusTitle");
+const projectPageStatusMessage = document.getElementById("projectPageStatusMessage");
+const projectPhotoSection = document.getElementById("projectPhotoSection");
+const projectShowcase = document.getElementById("projectShowcase");
+const projectShowcaseCover = document.getElementById("projectShowcaseCover");
+const projectPhotoGrid = document.getElementById("projectPhotoGrid");
+const projectCoverOpen = document.getElementById("projectCoverOpen");
+const projectCoverImage = document.getElementById("projectCoverImage");
+const projectCoverCaption = document.getElementById("projectCoverCaption");
+const projectCoverPrev = document.getElementById("projectCoverPrev");
+const projectCoverNext = document.getElementById("projectCoverNext");
+const projectLightbox = document.getElementById("projectLightbox");
+const projectLightboxImage = document.getElementById("projectLightboxImage");
+const projectLightboxCounter = document.getElementById("projectLightboxCounter");
+const projectLightboxPrev = document.querySelector("[data-lightbox-prev]");
+const projectLightboxNext = document.querySelector("[data-lightbox-next]");
+const projectBackLink = document.getElementById("projectBackLink");
+const projectHomeLink = document.querySelector(".project-page-brand");
+let activePhotoIndex = 0;
+let touchStartX = null;
+
+function setProjectPageLanguage(language) {
+  const translation = projectPageTranslations[language];
+  if (!translation) return;
+  activeProjectPageLanguage = language;
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-page-language]").forEach((button) => {
+    const active = button.getAttribute("data-page-language") === language;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  document.querySelectorAll("[data-page-i18n]").forEach((element) => {
+    const key = element.getAttribute("data-page-i18n");
+    if (translation[key]) element.textContent = translation[key];
+  });
+
+  document.querySelectorAll("[data-page-i18n-aria-label]").forEach((element) => {
+    const key = element.getAttribute("data-page-i18n-aria-label");
+    if (translation[key]) element.setAttribute("aria-label", translation[key]);
+  });
+
+  projectLightboxPrev.querySelector("span").textContent = language === "ar" ? "\u203A" : "\u2039";
+  projectLightboxNext.querySelector("span").textContent = language === "ar" ? "\u2039" : "\u203A";
+  projectCoverPrev.querySelector("span").textContent = language === "ar" ? "\u2192" : "\u2190";
+  projectCoverNext.querySelector("span").textContent = language === "ar" ? "\u2190" : "\u2192";
+
+  if (project) {
+    projectTitle.textContent = translation[project.titleKey];
+    projectDescription.textContent = translation[project.descriptionKey];
+    projectPhotoCount.textContent = translation.photoCount(project.imageNumbers.length);
+    projectShowcase.hidden = false;
+    projectShowcaseCover.hidden = false;
+    projectPhotoSection.hidden = false;
+    projectPageStatus.hidden = true;
+    document.title = `${translation[project.titleKey]} | BEAVER`;
+  } else {
+    projectTitle.textContent = translation.notFoundTitle;
+    projectDescription.textContent = "";
+    projectPhotoCount.hidden = true;
+    projectReference.textContent = translation.projectFile;
+    projectShowcase.hidden = true;
+    projectShowcaseCover.hidden = true;
+    projectPhotoSection.hidden = true;
+    document.title = `${translation.notFoundTitle} | BEAVER`;
+  }
+
+  projectBackLink.href = `../index.html?lang=${language}#projects`;
+  projectHomeLink.href = `../index.html?lang=${language}`;
+}
+
+function getProjectPhotoPath(imageNumber) {
+  return `../Attachements/${encodeURIComponent(project.imageFolder)}/${imageNumber}.jpeg`;
+}
+
+function renderProjectPhotos() {
+  if (!project) {
+    const translation = projectPageTranslations[activeProjectPageLanguage];
+    projectPageStatusTitle.textContent = translation.notFoundTitle;
+    projectPageStatusMessage.textContent = translation.notFoundMessage;
+    projectPageStatus.hidden = false;
+    return;
+  }
+
+  const translation = projectPageTranslations[activeProjectPageLanguage];
+  const numberFormat = new Intl.NumberFormat(activeProjectPageLanguage === "ar" ? "ar-EG" : "en-US", { minimumIntegerDigits: 2 });
+  projectReference.textContent = `${translation.projectFile} / ${numberFormat.format(Number(project.reference))}`;
+  activePhotoIndex = 0;
+  projectCoverPrev.hidden = project.imageNumbers.length < 2;
+  projectCoverNext.hidden = project.imageNumbers.length < 2;
+  showProjectPhoto(activePhotoIndex);
+
+  project.imageNumbers.slice(1).forEach((imageNumber) => {
+    const figure = document.createElement("figure");
+    figure.className = "project-photo-card";
+
+    const openButton = document.createElement("button");
+    openButton.className = "project-photo-open";
+    openButton.type = "button";
+    openButton.setAttribute("data-photo-number", String(imageNumber));
+
+    const image = document.createElement("img");
+    image.src = getProjectPhotoPath(imageNumber);
+    image.alt = `${translation[project.titleKey]} — ${translation.photoLabel} ${numberFormat.format(imageNumber)}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    openButton.appendChild(image);
+
+    figure.append(openButton);
+    projectPhotoGrid.appendChild(figure);
+  });
+}
+
+document.querySelectorAll("[data-page-language]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const language = button.getAttribute("data-page-language");
+    setProjectPageLanguage(language);
+    projectPhotoGrid.replaceChildren();
+    renderProjectPhotos();
+  });
+});
+
+function showProjectPhoto(index) {
+  if (!project || project.imageNumbers.length === 0) return;
+
+  activePhotoIndex = (index + project.imageNumbers.length) % project.imageNumbers.length;
+  const translation = projectPageTranslations[activeProjectPageLanguage];
+  const numberFormat = new Intl.NumberFormat(activeProjectPageLanguage === "ar" ? "ar-EG" : "en-US", { minimumIntegerDigits: 2 });
+  const imageNumber = project.imageNumbers[activePhotoIndex];
+
+  const imagePath = getProjectPhotoPath(imageNumber);
+  const imageAlt = `${translation[project.titleKey]} — ${translation.photoLabel} ${numberFormat.format(imageNumber)}`;
+  projectCoverImage.src = imagePath;
+  projectCoverImage.alt = imageAlt;
+  projectCoverCaption.textContent = `${numberFormat.format(activePhotoIndex + 1)} / ${numberFormat.format(project.imageNumbers.length)}`;
+  projectCoverOpen.setAttribute("data-photo-number", String(imageNumber));
+  projectCoverOpen.setAttribute("aria-label", `${translation.photoLabel} ${numberFormat.format(imageNumber)}`);
+  projectLightboxImage.src = imagePath;
+  projectLightboxImage.alt = imageAlt;
+  projectLightboxCounter.textContent = `${numberFormat.format(activePhotoIndex + 1)} / ${numberFormat.format(project.imageNumbers.length)}`;
+}
+
+function openProjectPhoto(imageNumber) {
+  const photoIndex = project.imageNumbers.indexOf(Number(imageNumber));
+  if (photoIndex < 0) return;
+
+  showProjectPhoto(photoIndex);
+  projectLightbox.showModal();
+}
+
+projectCoverOpen.addEventListener("click", () => {
+  openProjectPhoto(projectCoverOpen.getAttribute("data-photo-number"));
+});
+
+projectCoverPrev.addEventListener("click", () => showProjectPhoto(activePhotoIndex - 1));
+projectCoverNext.addEventListener("click", () => showProjectPhoto(activePhotoIndex + 1));
+
+projectShowcaseCover.addEventListener("touchstart", (event) => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+
+projectShowcaseCover.addEventListener("touchend", (event) => {
+  if (touchStartX === null) return;
+
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (Math.abs(distance) < 45) return;
+
+  const isRtl = document.documentElement.dir === "rtl";
+  const movedForward = isRtl ? distance > 0 : distance < 0;
+  showProjectPhoto(activePhotoIndex + (movedForward ? 1 : -1));
+}, { passive: true });
+
+projectPhotoGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-photo-number]");
+  if (!button || !projectLightbox || !projectLightboxImage) return;
+
+  openProjectPhoto(button.getAttribute("data-photo-number"));
+});
+
+projectLightboxPrev.addEventListener("click", () => showProjectPhoto(activePhotoIndex - 1));
+projectLightboxNext.addEventListener("click", () => showProjectPhoto(activePhotoIndex + 1));
+
+document.addEventListener("keydown", (event) => {
+  if (!projectLightbox.open) return;
+
+  const isRtl = document.documentElement.dir === "rtl";
+  const previousKey = isRtl ? "ArrowRight" : "ArrowLeft";
+  const nextKey = isRtl ? "ArrowLeft" : "ArrowRight";
+
+  if (event.key === previousKey) {
+    event.preventDefault();
+    showProjectPhoto(activePhotoIndex - 1);
+  } else if (event.key === nextKey) {
+    event.preventDefault();
+    showProjectPhoto(activePhotoIndex + 1);
+  }
+});
+
+projectLightbox.addEventListener("touchstart", (event) => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+
+projectLightbox.addEventListener("touchend", (event) => {
+  if (touchStartX === null) return;
+
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (Math.abs(distance) < 45) return;
+
+  const isRtl = document.documentElement.dir === "rtl";
+  const movedForward = isRtl ? distance > 0 : distance < 0;
+  showProjectPhoto(activePhotoIndex + (movedForward ? 1 : -1));
+}, { passive: true });
+
+projectLightbox.addEventListener("click", (event) => {
+  if (event.target === projectLightbox || event.target.closest("[data-lightbox-close]")) {
+    projectLightbox.close();
+  }
+});
+
+setProjectPageLanguage(activeProjectPageLanguage);
+renderProjectPhotos();

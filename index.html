@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEAVER</title>
+
+  <!-- Authentic Architectural & Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="siteIntro" class="site-intro" aria-hidden="true">
+    <div class="site-intro-content">
+      <img class="site-intro-logo" src="Attachements/Beaver-Logo-With-Text.png" alt="">
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVIGATION HEADER (Clean Wordmark + Segmented Language Toggle)     -->
+  <!-- ===================================================================== -->
+  <header id="siteHeader" class="site-header">
+    <div class="container nav-bar">
+      <a class="wordmark">
+        <img src="Attachements/Beaver-Logo.png" width="100">
+        <!-- <span class="wordmark-main">BEAVER<span class="wordmark-dot"></span></span>
+        <span class="wordmark-sub" data-i18n="brand_sub">Contracting, Marine Services &amp; Supplies</span> -->
+      </a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#home" onclick="goHome(event)" data-i18n="nav_home">Home</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <!-- <a href="#why-beaver" data-i18n="nav_why">Why Beaver</a>
+        <a href="#clients" data-i18n="nav_clients">Partners</a> -->
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-pill" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangEn" class="lang-opt active" data-language="en" aria-pressed="true" onclick="setLanguage('en')">EN</button>
+          <button type="button" id="btnLangAr" class="lang-opt" data-language="ar" aria-pressed="false" onclick="setLanguage('ar')">عربي</button>
+        </div>
+
+        <button type="button" class="burger-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-controls="mobileMenu" aria-expanded="false">
+          <span class="burger-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+  </header>
+
+  <button id="mobileMenuBackdrop" type="button" class="mobile-menu-backdrop" onclick="closeMobileMenu()" aria-label="Close navigation menu" tabindex="-1"></button>
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+    <a href="#home" onclick="goHome(event)" data-i18n="nav_home">Home</a>
+    <a href="#about" onclick="closeMobileMenu()" data-i18n="nav_about">About</a>
+    <a href="#services" onclick="closeMobileMenu()" data-i18n="nav_services">Services</a>
+    <a href="#projects" onclick="closeMobileMenu()" data-i18n="nav_projects">Projects</a>
+    <a href="#why-beaver" onclick="closeMobileMenu()" data-i18n="nav_why">Why Beaver</a>
+    <a href="#clients" onclick="closeMobileMenu()" data-i18n="nav_clients">Partners</a>
+    <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">Contact</a>
+
+    <div class="mobile-menu-language lang-pill" role="group" aria-label="Language Switcher">
+      <button type="button" class="lang-opt active" data-language="en" aria-pressed="true" onclick="setLanguage('en')">EN</button>
+      <button type="button" class="lang-opt" data-language="ar" aria-pressed="false" onclick="setLanguage('ar')">عربي</button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- 2. DYNAMIC 3-SLIDE HERO SECTION (Exact 100dvh Viewport Height)        -->
+  <!-- ===================================================================== -->
+  <section id="home" class="hero-slider" aria-label="Featured Capabilities">
+    <!-- Slide 1 -->
+    <div class="slide active" data-slide="0">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=70');"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-container">
+        <div class="slide-content">
+          <div class="slide-tag" data-i18n="s1_tag">Alexandria Maritime Hub • Est. 2019</div>
+          <h1 class="slide-title" data-i18n="s1_title">Marine Capability. Industrial Execution.</h1>
+          <p class="slide-lead" data-i18n="s1_lead">
+            Specialized ship repair, structural steel renewal, and heavy marine contracting for Egypt’s leading shipyards and national authorities.
+          </p>
+          <div class="slide-actions">
+            <a href="#services" class="btn-wipe btn-wipe-primary">
+              <span data-i18n="hero_btn_1">Explore Services</span>
+              <span class="wipe-arrow rtl-flip">&rarr;</span>
+            </a>
+            <a href="#contact" class="btn-wipe btn-wipe-ghost">
+              <span data-i18n="hero_btn_2">Contact Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" data-slide="1">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1600&q=70');"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-container">
+        <div class="slide-content">
+          <div class="slide-tag" data-i18n="s2_tag">Above-Water &amp; Subsea Precision</div>
+          <h2 class="slide-title" data-i18n="s2_title">Certified Hull &amp; Underwater Engineering</h2>
+          <p class="slide-lead" data-i18n="s2_lead">
+            Rapid-response commercial diving, subsea cutting and welding, grit blasting, and steel pontoon construction delivered on schedule.
+          </p>
+          <div class="slide-actions">
+            <a href="#services" class="btn-wipe btn-wipe-primary">
+              <span data-i18n="hero_btn_1">Explore Services</span>
+              <span class="wipe-arrow rtl-flip">&rarr;</span>
+            </a>
+            <a href="#about" class="btn-wipe btn-wipe-ghost">
+              <span data-i18n="hero_btn_about">About Beaver</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" data-slide="2">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=70');"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-container">
+        <div class="slide-content">
+          <div class="slide-tag" data-i18n="s3_tag">Waterways &amp; Civil Infrastructure</div>
+          <h2 class="slide-title" data-i18n="s3_title">Dredging &amp; Canal Rehabilitation Works</h2>
+          <p class="slide-lead" data-i18n="s3_lead">
+            Proven execution in lake dredging, navigable channel clearing, and concrete canal lining across Egypt’s national development projects.
+          </p>
+          <div class="slide-actions">
+            <a href="#services" class="btn-wipe btn-wipe-primary">
+              <span data-i18n="hero_btn_1">Explore Services</span>
+              <span class="wipe-arrow rtl-flip">&rarr;</span>
+            </a>
+            <a href="#clients" class="btn-wipe btn-wipe-ghost">
+              <span data-i18n="nav_clients">Partners</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero-brand">
+      <div class="hero-brand-lockup">
+        <span class="hero-brand-name">BEAVER</span>
+        <span class="hero-brand-tagline" data-i18n="brand_sub">Contracting, Marine Services &amp; Supplies</span>
+      </div>
+    </div>
+
+    <!-- Architectural Bottom Hero Controls -->
+    <div class="slider-controls">
+      <div class="container slider-controls-inner">
+        <div class="slider-dots">
+          <button type="button" class="slider-dot active" onclick="goToSlide(0)" aria-label="Slide 1">
+            <span class="slider-dot-label" data-i18n="dot_1">01. Shipyard &amp; Marine</span>
+            <span class="slider-dot-bar"></span>
+          </button>
+          <button type="button" class="slider-dot" onclick="goToSlide(1)" aria-label="Slide 2">
+            <span class="slider-dot-label" data-i18n="dot_2">02. Subsea &amp; Steel</span>
+            <span class="slider-dot-bar"></span>
+          </button>
+          <button type="button" class="slider-dot" onclick="goToSlide(2)" aria-label="Slide 3">
+            <span class="slider-dot-label" data-i18n="dot_3">03. Dredging &amp; Canals</span>
+            <span class="slider-dot-bar"></span>
+          </button>
+        </div>
+
+        <div class="slider-arrows">
+          <button type="button" class="arrow-btn" onclick="prevSlide()" aria-label="Previous Slide">
+            <svg class="rtl-flip" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" class="arrow-btn" onclick="nextSlide()" aria-label="Next Slide">
+            <svg class="rtl-flip" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ABOUT THE COMPANY + VISION & MISSION (Generous Bottom Spacing)     -->
+  <!-- ===================================================================== -->
+  <section id="about" class="section-pad about-section">
+    <div class="container">
+      <div class="about-header">
+        <div class="eyebrow-label">
+          <span class="eyebrow-bar"></span>
+          <span data-i18n="about_kicker">About The Company</span>
+        </div>
+        <h2 class="heading-lg" data-i18n="about_title">
+          Built on Engineering Discipline &amp; Maritime Reliability
+        </h2>
+      </div>
+
+      <div class="about-editorial">
+        <!-- Upper Tier: Company Story & Shipyard Photography -->
+        <div class="about-top-grid">
+          <div class="about-main-col">
+            <div>
+              <p class="about-lead-statement" data-i18n="about_p1">
+                Beaver for Contracting, Marine Services &amp; Supplies was established in 2019 in Alexandria, Egypt, as a General Partnership. The company was founded by Eng. Sherif Shaker Abdullah, in partnership with Eng. Mohamed Sedky Elmenoufy.
+              </p>
+              <p class="about-body-copy" data-i18n="about_p2">
+                Operating from Egypt’s primary Mediterranean maritime hub, Beaver specializes in heavy contracting, above-water and underwater marine services, and specialized industrial supplies. Since its inception, the company has successfully executed high-specification works for major Egyptian shipyards, governmental authorities, and industrial organizations.
+              </p>
+            </div>
+
+            <div class="about-meta-strip">
+              <div>
+                <div class="meta-item-label" data-i18n="meta_est_lbl">Established</div>
+                <div class="meta-item-val" data-i18n="meta_est_val">2019 • General Partnership</div>
+              </div>
+              <div>
+                <div class="meta-item-label" data-i18n="meta_hq_lbl">Headquarters</div>
+                <div class="meta-item-val" data-i18n="meta_hq_val">Alexandria, Egypt</div>
+              </div>
+              <div>
+                <div class="meta-item-label" data-i18n="meta_scope_lbl">Operational Reach</div>
+                <div class="meta-item-val" data-i18n="meta_scope_val">Shipyards &amp; Waterways</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="leadership-heading" data-i18n="about_founders_lbl">Founding &amp; Managing Partners</div>
+              <div class="leadership-grid">
+                <div class="leader-item">
+                  <div class="leader-monogram">SS</div>
+                  <div>
+                    <div class="leader-name" data-i18n="founder_1_name">Eng. Sherif Shaker Abdullah</div>
+                    <div class="leader-title" data-i18n="founder_1_role">Co-Founder &amp; General Partner</div>
+                  </div>
+                </div>
+                <div class="leader-item">
+                  <div class="leader-monogram">MS</div>
+                  <div>
+                    <div class="leader-name" data-i18n="founder_2_name">Eng. Mohamed Sedky Elmenoufy</div>
+                    <div class="leader-title" data-i18n="founder_2_role">Co-Founder &amp; General Partner</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual-col">
+            <img
+              src="Attachements/Lining%20works/5.jpeg"
+              alt="Beaver field execution and canal lining operations"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="about-visual-caption">
+              <span data-i18n="about_cap_tag">Alexandria Maritime Sector</span>
+              <strong data-i18n="about_cap_title">Above-Water &amp; Subsea Contracting</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Tier: Vision & Mission with Generous Padding -->
+        <div class="vm-split-row">
+          <div class="vm-block vm-block-vision">
+            <div class="vm-block-head">
+              <div class="vm-block-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 class="vm-block-title" data-i18n="vision_heading">Our Vision</h3>
+            </div>
+            <p data-i18n="vision_body">
+              To become the preferred partner for marine and industrial projects in Egypt, delivering innovative and high-quality solutions that support the growth of the maritime and infrastructure sectors.
+            </p>
+          </div>
+
+          <div class="vm-block vm-block-mission">
+            <div class="vm-block-head">
+              <div class="vm-block-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                </svg>
+              </div>
+              <h3 class="vm-block-title" data-i18n="mission_heading">Our Mission</h3>
+            </div>
+            <p data-i18n="mission_body">
+              To deliver specialized contracting, marine services and industrial supplies with the highest standards of quality, safety and professionalism - supporting shipyards, governmental entities and industrial clients through reliable execution of ship repair, underwater works, dredging and related projects.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INTEGRATED FIELD EXECUTION — STICKY LEFT + ARCHITECTURAL IVORY CARDS  -->
+  <!-- ===================================================================== -->
+  
+  <section id="field-execution" class="field-scrolly-section" aria-label="Integrated Field Execution">
+    <div class="container">
+      <div class="scrolly-layout">
+
+        <!-- Pinned Left Column -->
+        <div class="scrolly-sticky-left">
+          <div class="eyebrow-label">
+            <span class="eyebrow-bar"></span>
+            <span data-i18n="px_kicker">INTEGRATED FIELD EXECUTION</span>
+          </div>
+
+          <h2 class="scrolly-heading" data-i18n="px_title">
+            From Dry-Dock Steel Renewal to Subsea &amp; Waterway Infrastructure
+          </h2>
+
+          <p class="scrolly-desc" data-i18n="px_desc">
+            Equipped with specialized marine crews, certified commercial divers, heavy fabrication capabilities, and dredging machinery — delivering turnkey reliability across Egypt’s ports, shipyards, and inland canals.
+          </p>
+
+          <!-- Synced 01–04 Step Counter -->
+          <div class="scrolly-progress-nav" aria-label="Discipline Progress">
+            <button type="button" class="progress-step-btn active" data-step="0" onclick="scrollToCard(0)">
+              <span>01</span>
+              <span class="step-bar"></span>
+            </button>
+            <button type="button" class="progress-step-btn" data-step="1" onclick="scrollToCard(1)">
+              <span>02</span>
+              <span class="step-bar"></span>
+            </button>
+            <button type="button" class="progress-step-btn" data-step="2" onclick="scrollToCard(2)">
+              <span>03</span>
+              <span class="step-bar"></span>
+            </button>
+            <button type="button" class="progress-step-btn" data-step="3" onclick="scrollToCard(3)">
+              <span>04</span>
+              <span class="step-bar"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrolling Single-Column Architectural Ivory Cards -->
+        <div class="scrolly-cards-track">
+
+          <!-- Card 01 -->
+          <article class="arch-card is-active" data-index="0">
+            <div class="arch-card-main">
+              <div class="arch-num-col">
+                <span class="arch-index">01</span>
+                <span class="arch-code-tag" data-i18n="code_1">HULL</span>
+              </div>
+              <div class="arch-body-col">
+                <h3 data-i18n="tile_1_t">Dry-Dock &amp; Afloat</h3>
+                <p data-i18n="tile_1_d">
+                  Hull Blasting, Coating &amp; Plate Renewal — abrasive grit blasting to SA 2.5 standards, anti-corrosive marine painting, and internal vessel steel plate replacement.
+                </p>
+              </div>
+            </div>
+            <div class="arch-card-footer">
+              <span class="scope-label" data-i18n="scope_lbl">Operational Scope</span>
+              <span class="scope-items">
+                <span data-i18n="tag_1a">Sandblasting &amp; Coating</span>
+                <span class="scope-dot"></span>
+                <span data-i18n="tag_1b">Steel Plate Replacement</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="arch-card" data-index="1">
+            <div class="arch-card-main">
+              <div class="arch-num-col">
+                <span class="arch-index">02</span>
+                <span class="arch-code-tag" data-i18n="code_2">SUBSEA</span>
+              </div>
+              <div class="arch-body-col">
+                <h3 data-i18n="tile_2_t">Subsea Diving Ops</h3>
+                <p data-i18n="tile_2_d">
+                  Underwater Cutting &amp; Structural Welding — certified commercial diving teams executing oxy-arc cutting, wet welding, and submerged hull repairs without dry-docking delays.
+                </p>
+              </div>
+            </div>
+            <div class="arch-card-footer">
+              <span class="scope-label" data-i18n="scope_lbl">Operational Scope</span>
+              <span class="scope-items">
+                <span data-i18n="tag_2a">Underwater Cutting</span>
+                <span class="scope-dot"></span>
+                <span data-i18n="tag_2b">Subsea Wet Welding</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="arch-card" data-index="2">
+            <div class="arch-card-main">
+              <div class="arch-num-col">
+                <span class="arch-index">03</span>
+                <span class="arch-code-tag" data-i18n="code_3">MARINE</span>
+              </div>
+              <div class="arch-body-col">
+                <h3 data-i18n="tile_3_t">Marine Fabrication</h3>
+                <p data-i18n="tile_3_d">
+                  Steel Pontoons, Barges &amp; Electromechanical — heavy marine steel fabrication of floating pontoons, work barges, and integrated pumping and electrical systems.
+                </p>
+              </div>
+            </div>
+            <div class="arch-card-footer">
+              <span class="scope-label" data-i18n="scope_lbl">Operational Scope</span>
+              <span class="scope-items">
+                <span data-i18n="tag_3a">Steel Pontoons &amp; Barges</span>
+                <span class="scope-dot"></span>
+                <span data-i18n="tag_3b">Electromechanical Works</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="arch-card" data-index="3">
+            <div class="arch-card-main">
+              <div class="arch-num-col">
+                <span class="arch-index">04</span>
+                <span class="arch-code-tag" data-i18n="code_4">CIVIL</span>
+              </div>
+              <div class="arch-body-col">
+                <h3 data-i18n="tile_4_t">Civil Waterways</h3>
+                <p data-i18n="tile_4_d">
+                  Lake Dredging &amp; Canal Concrete Lining — navigable channel clearing, sediment dredging, and reinforced concrete canal rehabilitation across national infrastructure projects.
+                </p>
+              </div>
+            </div>
+            <div class="arch-card-footer">
+              <span class="scope-label" data-i18n="scope_lbl">Operational Scope</span>
+              <span class="scope-items">
+                <span data-i18n="tag_4a">Clearing &amp; Dredging</span>
+                <span class="scope-dot"></span>
+                <span data-i18n="tag_4b">Canal Concrete Lining</span>
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SERVICES SECTION (Horizontal 7-Card Showcase)                      -->
+  <!-- ===================================================================== -->
+  <section id="services" class="section-pad services-section">
+    <div class="container services-scroll-zone">
+      <div class="services-pin">
+        <div class="services-header">
+          <div style="max-width: 40rem;">
+            <div class="eyebrow-label">
+              <span class="eyebrow-bar"></span>
+              <span data-i18n="services_kicker">Our Services</span>
+            </div>
+            <h2 id="services-title" class="heading-lg" data-i18n="services_title">
+              Specialized Marine, Subsea &amp; Industrial Solutions
+            </h2>
+          </div>
+
+          <!-- <div class="tabs-bar">
+          <button type="button" onclick="filterServices('all')" data-filter="all" class="tab-btn active" data-i18n="filter_all">
+            All Services
+          </button>
+          <button type="button" onclick="filterServices('marine')" data-filter="marine" class="tab-btn" data-i18n="filter_marine">
+            Shipyard &amp; Hull
+          </button>
+          <button type="button" onclick="filterServices('subsea')" data-filter="subsea" class="tab-btn" data-i18n="filter_subsea">
+            Underwater &amp; Floating
+          </button>
+          <button type="button" onclick="filterServices('civil')" data-filter="civil" class="tab-btn" data-i18n="filter_civil">
+            Dredging &amp; Canals
+          </button>
+          </div> -->
+        </div>
+
+        <div class="services-track-viewport" role="region" aria-labelledby="services-title">
+          <div class="services-grid">
+            <!-- Service 1 -->
+            <article data-category="marine" class="srv-card">
+              <div class="srv-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=700&q=70"
+                  alt="Ship Sandblasting and Painting Services"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/850x500/0B192C/FFFFFF?text=Ship+Sandblasting+%26+Painting'"
+                />
+              </div>
+              <div class="srv-body">
+                <div>
+                  <h3 class="srv-title" data-i18n="srv_1_title">Ship Sandblasting &amp; Painting Services</h3>
+                  <p class="srv-desc" data-i18n="srv_1_desc">
+                    Abrasive grit blasting and marine-grade anti-corrosive and anti-fouling protective coating systems for vessel hulls, ballast tanks, and superstructures.
+                  </p>
+                </div>
+                <div class="srv-action-row">
+                  <button type="button" onclick="openServiceModal(0)" class="btn-wipe btn-wipe-outline">
+                    <span data-i18n="srv_specs_btn">Technical Scope</span>
+                    <span class="wipe-arrow rtl-flip">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 2 -->
+            <article data-category="marine" class="srv-card">
+              <div class="srv-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=70"
+                  alt="Cutting and Welding Works Inside Vessels"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/850x500/0B192C/FFFFFF?text=Vessel+Steel+Plate+Replacement'"
+                />
+              </div>
+              <div class="srv-body">
+                <div>
+                  <h3 class="srv-title" data-i18n="srv_2_title">Cutting &amp; Welding Works Inside Vessels</h3>
+                  <p class="srv-desc" data-i18n="srv_2_desc">
+                    Precision structural steel renewal inside ships, including hull and bulkhead steel plate replacement, certified marine welding, and structural reinforcement.
+                  </p>
+                </div>
+                <div class="srv-action-row">
+                  <button type="button" onclick="openServiceModal(1)" class="btn-wipe btn-wipe-outline">
+                    <span data-i18n="srv_specs_btn">Technical Scope</span>
+                    <span class="wipe-arrow rtl-flip">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 3 -->
+            <article data-category="subsea" class="srv-card">
+              <div class="srv-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=70"
+                  alt="Underwater Cutting and Welding"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/850x500/0B192C/FFFFFF?text=Underwater+Cutting+%26+Welding'"
+                />
+              </div>
+              <div class="srv-body">
+                <div>
+                  <h3 class="srv-title" data-i18n="srv_3_title">Underwater Cutting &amp; Welding</h3>
+                  <p class="srv-desc" data-i18n="srv_3_desc">
+                    Specialized commercial diving and subsea wet welding and oxy-arc cutting operations for afloat vessels, port berths, and submerged marine structures.
+                  </p>
+                </div>
+                <div class="srv-action-row">
+                  <button type="button" onclick="openServiceModal(2)" class="btn-wipe btn-wipe-outline">
+                    <span data-i18n="srv_specs_btn">Technical Scope</span>
+                    <span class="wipe-arrow rtl-flip">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 4 -->
+            <article data-category="subsea" class="srv-card">
+              <div class="srv-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=700&q=70"
+                  alt="Construction of Steel Pontoons and Barges"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/850x500/0B192C/FFFFFF?text=Steel+Pontoons+%26+Barges'"
+                />
+              </div>
+              <div class="srv-body">
+                <div>
+                  <h3 class="srv-title" data-i18n="srv_4_title">Construction of Steel Pontoons &amp; Barges</h3>
+                  <p class="srv-desc" data-i18n="srv_4_desc">
+                    Heavy marine steel fabrication, assembly, and outfitting of floating pontoons, work barges, and modular marine platforms for coastal and port logistics.
+                  </p>
+                </div>
+                <div class="srv-action-row">
+                  <button type="button" onclick="openServiceModal(3)" class="btn-wipe btn-wipe-outline">
+                    <span data-i18n="srv_specs_btn">Technical Scope</span>
+                    <span class="wipe-arrow rtl-flip">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 5 -->
+            <article data-category="civil" class="srv-card">
+              <div class="srv-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=70"
+                  alt="Clearing and Dredging Operations"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/850x500/0B192C/FFFFFF?text=Dredging+%26+Waterway+Clearing'"
+                />
+              </div>
+              <div class="srv-body">
+                <div>
+                  <h3 class="srv-title" data-i18n="srv_5_title">Clearing &amp; Dredging Operations</h3>
+                  <p class="srv-desc" data-i18n="srv_5_desc">
+                    Mechanical and hydraulic dredging, sediment removal, and clearing operations for lakes, harbor basins, and navigable waterways to restore full capacity.
+                  </p>
+                </div>
+                <div class="srv-action-row">
+                  <button type="button" onclick="openServiceModal(4)" class="btn-wipe btn-wipe-outline">
+                    <span data-i18n="srv_specs_btn">Technical Scope</span>
+                    <span class="wipe-arrow rtl-flip">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 6 -->
+            <article data-category="marine" class="srv-card">
+              <div class="srv-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=70"
+                  alt="Electromechanical Works"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/850x500/0B192C/FFFFFF?text=Electromechanical+Works'"
+                />
+              </div>
+              <div class="srv-body">
+                <div>
+                  <h3 class="srv-title" data-i18n="srv_6_title">Electromechanical Works</h3>
+                  <p class="srv-desc" data-i18n="srv_6_desc">
+                    Installation, overhauling, and commissioning of marine propulsion auxiliaries, pumping stations, industrial power distribution, and heavy mechanical systems.
+                  </p>
+                </div>
+                <div class="srv-action-row">
+                  <button type="button" onclick="openServiceModal(5)" class="btn-wipe btn-wipe-outline">
+                    <span data-i18n="srv_specs_btn">Technical Scope</span>
+                    <span class="wipe-arrow rtl-flip">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 7 -->
+            <article data-category="civil" class="srv-card">
+              <div class="srv-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=700&q=70"
+                  alt="Rehabilitation and Lining of Canals"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/850x500/0B192C/FFFFFF?text=Canal+Rehabilitation+%26+Lining'"
+                />
+              </div>
+              <div class="srv-body">
+                <div>
+                  <h3 class="srv-title" data-i18n="srv_7_title">Rehabilitation &amp; Lining of Canals</h3>
+                  <p class="srv-desc" data-i18n="srv_7_desc">
+                    Civil earthworks, slope stabilization, and reinforced concrete canal lining — including our executed project for the Arab Company for Land Reclamation (Misr Future Authority) in Fuwwah, Kafr El-Sheikh.
+                  </p>
+                </div>
+                <div class="srv-action-row">
+                  <button type="button" onclick="openServiceModal(6)" class="btn-wipe btn-wipe-outline">
+                    <span data-i18n="srv_specs_btn">Technical Scope</span>
+                    <span class="wipe-arrow rtl-flip">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section-pad projects-section">
+    <div class="container">
+      <div class="projects-header">
+        <div class="projects-heading">
+          <div class="eyebrow-label">
+            <span class="eyebrow-bar"></span>
+            <span data-i18n="projects_kicker">Selected Projects</span>
+          </div>
+          <h2 class="heading-lg" data-i18n="projects_title">Work on the Ground</h2>
+          <p class="lead-text" data-i18n="projects_intro">A closer look at our completed work and project files.</p>
+        </div>
+        <!-- <div class="projects-header-meta">
+          <span class="projects-header-total">03</span>
+          <div class="projects-header-meta-copy">
+            <span data-i18n="projects_archive_label">PROJECT FOLDERS</span>
+            <strong data-i18n="projects_archive_count">3 project folders · 106 photographs</strong>
+          </div>
+        </div> -->
+      </div>
+
+      <div class="project-folders">
+        <a class="project-folder project-folder-lining" href="Projects/lining-projects.html">
+          <div class="project-folder-stack">
+            <span class="project-folder-sheet project-folder-sheet-back"></span>
+            <span class="project-folder-sheet project-folder-sheet-front"></span>
+            <div class="project-folder-face">
+              <span class="project-folder-tab" aria-hidden="true"></span>
+              <div class="project-folder-art">
+                <span class="project-folder-index" data-i18n="project_file_01">FIELD FILE / 01</span>
+                <img src="Attachements/Lining%20works/5.jpeg" alt="Canal lining work in progress" loading="lazy" decoding="async" />
+                <span class="project-folder-photo-count" data-i18n="project_lining_count">23 project photos</span>
+              </div>
+              <div class="project-folder-info">
+                <span class="project-folder-type" data-i18n="project_lining_type">CIVIL WORKS</span>
+                <h3 data-i18n="project_lining_title">Canal Lining Works</h3>
+                <p data-i18n="project_lining_desc">Concrete lining and canal rehabilitation.</p>
+                <div class="project-folder-footer">
+                  <span class="project-folder-open"><span data-i18n="project_open_folder">Open folder</span><span class="rtl-flip" aria-hidden="true">&rarr;</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="project-folder" href="Projects/sandblasting-projects.html">
+          <div class="project-folder-stack">
+            <span class="project-folder-sheet project-folder-sheet-back" aria-hidden="true"></span>
+            <span class="project-folder-sheet project-folder-sheet-front" aria-hidden="true"></span>
+            <div class="project-folder-face">
+              <span class="project-folder-tab" aria-hidden="true"></span>
+              <div class="project-folder-art">
+                <span class="project-folder-index" data-i18n="project_file_02">FIELD FILE / 02</span>
+                <img src="Attachements/Sandblasting%20and%20painting%20works/1.jpeg" alt="Sandblasting and painting work" loading="lazy" decoding="async" />
+                <span class="project-folder-photo-count" data-i18n="project_sandblast_count">79 project photos</span>
+              </div>
+              <div class="project-folder-info">
+                <span class="project-folder-type" data-i18n="project_sandblast_type">SURFACE TREATMENT</span>
+                <h3 data-i18n="project_sandblast_title">Sandblasting &amp; Painting Works</h3>
+                <p data-i18n="project_sandblast_desc">Surface preparation and protective coating works.</p>
+                <div class="project-folder-footer">
+                  <span class="project-folder-open"><span data-i18n="project_open_folder">Open folder</span><span class="rtl-flip" aria-hidden="true">&rarr;</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="project-folder" href="Projects/welding-projects.html">
+          <div class="project-folder-stack">
+            <span class="project-folder-sheet project-folder-sheet-back" aria-hidden="true"></span>
+            <span class="project-folder-sheet project-folder-sheet-front" aria-hidden="true"></span>
+            <div class="project-folder-face">
+              <span class="project-folder-tab" aria-hidden="true"></span>
+              <div class="project-folder-art">
+                <span class="project-folder-index" data-i18n="project_file_03">FIELD FILE / 03</span>
+                <img src="Attachements/Welding%20works/1.jpeg" alt="Welding work" loading="lazy" decoding="async" />
+                <span class="project-folder-photo-count" data-i18n="project_welding_count">4 project photos</span>
+              </div>
+              <div class="project-folder-info">
+                <span class="project-folder-type" data-i18n="project_welding_type">STEEL WORKS</span>
+                <h3 data-i18n="project_welding_title">Welding Works</h3>
+                <p data-i18n="project_welding_desc">Marine and industrial welding work.</p>
+                <div class="project-folder-footer">
+                  <span class="project-folder-open"><span data-i18n="project_open_folder">Open folder</span><span class="rtl-flip" aria-hidden="true">&rarr;</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. WHY CHOOSE BEAVER (Fixed-Attachment Scrolling Architectural Matrix) -->
+  <!-- ===================================================================== -->
+  <section id="why-beaver" class="why-parallax-section">
+    <div class="container">
+      <div class="why-header">
+        <div class="eyebrow-label">
+          <span class="eyebrow-bar"></span>
+          <span data-i18n="why_kicker">Why Choose Beaver</span>
+        </div>
+        <h2 class="heading-lg" data-i18n="why_title">
+          Trusted by Shipyards &amp; State Authorities Across Egypt
+        </h2>
+        <p class="lead-text" data-i18n="why_subtitle">
+          Marine and industrial projects demand strict adherence to schedules, certified crews, and rapid mobilization from Egypt’s primary maritime hub.
+        </p>
+      </div>
+
+      <div class="why-matrix">
+        <div class="why-cell">
+          <span class="why-index">01</span>
+          <h3 data-i18n="pillar_1_title">Specialized Expertise in Marine &amp; Industrial Works</h3>
+          <p data-i18n="pillar_1_desc">
+            Led by seasoned engineers with deep domain mastery across vessel structural repairs, dry-dock maintenance, heavy steel fabrication, and electromechanical installations.
+          </p>
+        </div>
+
+        <div class="why-cell">
+          <span class="why-index">02</span>
+          <h3 data-i18n="pillar_2_title">Capability to Execute Both Above-Water &amp; Underwater Operations</h3>
+          <p data-i18n="pillar_2_desc">
+            Integrated surface and subsea teams eliminate multi-contractor delays—executing hull plate renewal, blasting, and certified underwater cutting and welding under unified supervision.
+          </p>
+        </div>
+
+        <div class="why-cell">
+          <span class="why-index">03</span>
+          <h3 data-i18n="pillar_3_title">Proven Track Record With Major Egyptian Shipyards &amp; Government Entities</h3>
+          <p data-i18n="pillar_3_desc">
+            Trusted contractor for Egypt’s premier shipbuilding yards, armed forces engineering authorities, and national land reclamation bodies on mission-critical projects.
+          </p>
+        </div>
+
+        <div class="why-cell">
+          <span class="why-index">04</span>
+          <h3 data-i18n="pillar_4_title">Professional &amp; Reliable Project Execution</h3>
+          <p data-i18n="pillar_4_desc">
+            Strict adherence to marine safety protocols, quality assurance benchmarks, and contractual delivery timelines from mobilization through final handover.
+          </p>
+        </div>
+
+        <div class="why-cell">
+          <span class="why-index">05</span>
+          <h3 data-i18n="pillar_5_title">Strategic Location in Alexandria, Egypt’s Primary Maritime Hub</h3>
+          <p data-i18n="pillar_5_desc">
+            Headquartered in Alexandria with immediate logistical reach to Mediterranean ports, the Suez Canal corridor, and inland waterway infrastructure across Egypt.
+          </p>
+        </div>
+
+        <div class="why-cell why-cell-cta">
+          <div>
+            <span class="eyebrow-label" style="margin-bottom: 0.5rem;" data-i18n="why_cta_tag">Direct Mobilization</span>
+            <h3 data-i18n="why_cta_title">Ready for Shipyard &amp; Field Deployment</h3>
+            <p data-i18n="why_cta_desc">
+              Submit your technical specifications or tender inquiry directly to our engineering team in Alexandria.
+            </p>
+          </div>
+          <div>
+            <a href="#contact" class="btn-wipe btn-wipe-primary">
+              <span data-i18n="why_cta_btn">Contact Engineering</span>
+              <span class="wipe-arrow rtl-flip">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PARTNERS & KEY CLIENTS (Real Logos, Grayscale -> Color on Hover)   -->
+  <!-- ===================================================================== -->
+  <section id="clients" class="partners-section">
+    <div class="container">
+      <div style="max-width: 44rem;">
+        <div class="eyebrow-label">
+          <span class="eyebrow-bar"></span>
+          <span data-i18n="clients_kicker">Partners &amp; Key Clients</span>
+        </div>
+        <h2 class="heading-lg" data-i18n="clients_title">
+          Institutional Partnerships Across Egypt’s Maritime &amp; Industrial Sectors
+        </h2>
+      </div>
+    </div>
+
+    <div class="logo-marquee" aria-label="Key Clients and Partners">
+      <div class="logo-track">
+        <!-- GROUP 1 -->
+        <div class="logo-group">
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_1_tip">Alexandria Shipyard Co. — Major Client</div>
+          <img src="Attachements/alexandria%20shipyard%20co.png" alt="Alexandria Shipyard Co." />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_2_tip">Egyptian Ship Repairs &amp; Building Co.</div>
+          <img src="Attachements/egyptian%20ship%20repairs%20%26%20building%20co.png" alt="Egyptian Ship Repairs & Building Co." />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_3_tip">Suez Canal Economic Zone Authority (SCZONE)</div>
+          <img src="Attachements/suez%20canal%20economic%20zone%20authority.png" alt="Suez Canal Economic Zone Authority" />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_4_tip">Armed Forces Engineering Authority</div>
+          <img src="Attachements/armed%20forces%20engineering%20authority.jpg" alt="Armed Forces Engineering Authority" />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_5_tip">Timsah Shipbuilding Co.</div>
+          <img src="Attachements/timsah%20shipbuilding%20co.png" alt="Timsah Shipbuilding Co." />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_6_tip">Arab Organization for Industrialization — KADER Factory</div>
+          <img src="Attachements/kader%20factory.png" alt="Arab Organization for Industrialization - KADER Factory" />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_7_tip">Arab Company for Land Reclamation (Misr Future Authority)</div>
+          <div class="logo-text-badge">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="6" fill="#0B192C" />
+              <path d="M8 26C14 21 20 21 26 26C30 29 33 27 34 26" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M12 19L20 12L28 19" stroke="#D95D24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <strong data-i18n="c_7_name">Arab Co. for Land Reclamation</strong>
+              <span data-i18n="c_7_sub">Misr Future Authority</span>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- GROUP 2 (Seamless Clone) -->
+        <div class="logo-group" aria-hidden="true">
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_1_tip">Alexandria Shipyard Co. — Major Client</div>
+          <img src="Attachements/alexandria%20shipyard%20co.png" alt="Alexandria Shipyard Co." />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_2_tip">Egyptian Ship Repairs &amp; Building Co.</div>
+          <img src="Attachements/egyptian%20ship%20repairs%20%26%20building%20co.png" alt="Egyptian Ship Repairs & Building Co." />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_3_tip">Suez Canal Economic Zone Authority (SCZONE)</div>
+          <img src="Attachements/suez%20canal%20economic%20zone%20authority.png" alt="Suez Canal Economic Zone Authority" />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_4_tip">Armed Forces Engineering Authority</div>
+          <img src="Attachements/armed%20forces%20engineering%20authority.jpg" alt="Armed Forces Engineering Authority" />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_5_tip">Timsah Shipbuilding Co.</div>
+          <img src="Attachements/timsah%20shipbuilding%20co.png" alt="Timsah Shipbuilding Co." />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_6_tip">Arab Organization for Industrialization — KADER Factory</div>
+          <img src="Attachements/kader%20factory.png" alt="Arab Organization for Industrialization - KADER Factory" />
+        </div>
+
+        <div class="logo-item">
+          <div class="logo-tooltip" data-i18n="c_7_tip">Arab Company for Land Reclamation (Misr Future Authority)</div>
+          <div class="logo-text-badge">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="6" fill="#0B192C" />
+              <path d="M8 26C14 21 20 21 26 26C30 29 33 27 34 26" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M12 19L20 12L28 19" stroke="#D95D24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <strong data-i18n="c_7_name">Arab Co. for Land Reclamation</strong>
+              <span data-i18n="c_7_sub">Misr Future Authority</span>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CONTACT US & INTERACTIVE ALEXANDRIA MAP                            -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="section-pad contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow-label">
+            <span class="eyebrow-bar"></span>
+            <span data-i18n="contact_kicker">Contact Us</span>
+          </div>
+          <h2 class="heading-lg" data-i18n="contact_title">
+            Discuss Your Marine or Industrial Project
+          </h2>
+          <p class="lead-text" data-i18n="contact_lead">
+            Reach our technical and commercial team in Alexandria for shipyard repairs, underwater operations, dredging works, and industrial supplies.
+          </p>
+
+          <div class="direct-channels">
+            <div class="channel-row">
+              <div class="channel-left">
+                <div class="channel-ico">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="channel-lbl" data-i18n="lbl_mobile">Mobile</div>
+                  <a href="tel:+201008200712" class="channel-val" dir="ltr">+20 100 820 0712</a>
+                </div>
+              </div>
+              <button type="button" class="copy-mini" onclick="copyText('+201008200712')" data-i18n="btn_copy">Copy</button>
+            </div>
+
+            <div class="channel-row">
+              <div class="channel-left">
+                <div class="channel-ico">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="channel-lbl" data-i18n="lbl_email">Email</div>
+                  <a href="mailto:info@beaver-cms.com" class="channel-val" dir="ltr">info@beaver-cms.com</a>
+                </div>
+              </div>
+              <button type="button" class="copy-mini" onclick="copyText('info@beaver-cms.com')" data-i18n="btn_copy">Copy</button>
+            </div>
+          </div>
+
+          <!-- Interactive Google Map for Al Safa Beach -->
+          <div class="map-frame">
+            <div class="map-location-label">
+              <span></span>
+              <span data-i18n="map_location">Kilometer 21, Al Safa Beach</span>
+            </div>
+            <iframe
+              title="BEAVER location map - Kilometer 21, Al Safa Beach"
+              src="https://www.google.com/maps?q=%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%2021%20%D8%B4%D8%A7%D8%B7%D8%A6%20%D8%A7%D9%84%D8%B5%D9%81%D8%A7&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="inquiry-box">
+          <h3 class="inquiry-title" data-i18n="form_title">Project &amp; Tender Inquiry</h3>
+          <p class="inquiry-sub" data-i18n="form_sub">
+            Complete the form below and our engineering office will respond promptly.
+          </p>
+
+          <form id="inquiryForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="fName" data-i18n="form_name_lbl">Full Name *</label>
+                <input type="text" id="fName" required class="field-input" />
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="fOrg" data-i18n="form_org_lbl">Company / Organization *</label>
+                <input type="text" id="fOrg" required class="field-input" />
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="fEmail" data-i18n="form_email_lbl">Business Email *</label>
+                <input type="email" id="fEmail" required class="field-input" dir="ltr" />
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="fPhone" data-i18n="form_phone_lbl">Phone / Mobile *</label>
+                <input type="tel" id="fPhone" required class="field-input" dir="ltr" />
+              </div>
+
+              <div class="form-full form-field">
+                <label class="field-label" for="fService" data-i18n="form_service_lbl">Required Service Area *</label>
+                <select id="fService" required class="field-select">
+                  <option value="" disabled selected hidden></option>
+                  <option value="Ship Sandblasting & Painting Services" data-i18n="srv_1_title">Ship Sandblasting &amp; Painting Services</option>
+                  <option value="Cutting & Welding Works Inside Vessels" data-i18n="srv_2_title">Cutting &amp; Welding Works Inside Vessels</option>
+                  <option value="Underwater Cutting & Welding" data-i18n="srv_3_title">Underwater Cutting &amp; Welding</option>
+                  <option value="Construction of Steel Pontoons & Barges" data-i18n="srv_4_title">Construction of Steel Pontoons &amp; Barges</option>
+                  <option value="Clearing & Dredging Operations" data-i18n="srv_5_title">Clearing &amp; Dredging Operations</option>
+                  <option value="Electromechanical Works" data-i18n="srv_6_title">Electromechanical Works</option>
+                  <option value="Rehabilitation & Lining of Canals" data-i18n="srv_7_title">Rehabilitation &amp; Lining of Canals</option>
+                  <option value="Industrial Supplies & General Contracting" data-i18n="form_service_opt8">Industrial Supplies &amp; General Contracting</option>
+                </select>
+              </div>
+
+              <div class="form-full form-field">
+                <label class="field-label" for="fMsg" data-i18n="form_msg_lbl">Project Scope &amp; Location Details *</label>
+                <textarea id="fMsg" rows="4" required class="field-textarea"></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <!-- <span class="privacy-note" data-i18n="form_privacy">All project details are treated with strict confidentiality.</span> -->
+              <button type="submit" class="btn-wipe btn-wipe-primary">
+                <span data-i18n="form_submit">Send Inquiry</span>
+                <span class="wipe-arrow rtl-flip">&rarr;</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">BEAVER<span class="wordmark-dot"></span></div>
+          <p class="footer-brand-desc" data-i18n="footer_about">
+            Beaver for Contracting, Marine Services &amp; Supplies. General Partnership established in 2019 in Alexandria, Egypt — delivering specialized contracting, marine engineering, and industrial supplies.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title" data-i18n="footer_nav_title">Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="#home" onclick="goHome(event)" data-i18n="nav_home">Home</a></li>
+            <li><a href="#about" data-i18n="nav_about">About</a></li>
+            <li><a href="#services" data-i18n="nav_services">Services</a></li>
+            <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+            <li><a href="#why-beaver" data-i18n="nav_why">Why Beaver</a></li>
+            <li><a href="#clients" data-i18n="nav_clients">Partners</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title" data-i18n="footer_srv_title">Core Activities</h4>
+          <ul class="footer-list">
+            <li><a href="#services" data-i18n="srv_1_title">Ship Sandblasting &amp; Painting</a></li>
+            <li><a href="#services" data-i18n="srv_2_title">Vessel Steel Plate Renewal</a></li>
+            <li><a href="#services" data-i18n="srv_3_title">Underwater Cutting &amp; Welding</a></li>
+            <li><a href="#services" data-i18n="srv_4_title">Steel Pontoons &amp; Barges</a></li>
+            <li><a href="#services" data-i18n="srv_5_title">Clearing &amp; Dredging</a></li>
+            <li><a href="#services" data-i18n="srv_7_title">Rehabilitation &amp; Lining of Canals</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title" data-i18n="footer_contact_title">Contact</h4>
+          <ul class="footer-list">
+            <li data-i18n="val_location">Alexandria, Egypt</li>
+            <li><a href="tel:+201008200712" dir="ltr">+20 100 820 0712</a></li>
+            <li><a href="mailto:info@beaver-cms.com" dir="ltr">info@beaver-cms.com</a></li>
+            <li><a href="https://www.beaver-cms.com" target="_blank" rel="noopener noreferrer" dir="ltr">www.beaver-cms.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">&copy; 2026 Beaver for Contracting, Marine Services &amp; Supplies. All Rights Reserved.</span>
+        <span data-i18n="footer_reg">General Partnership • Established 2019 • Alexandria, Egypt</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TECHNICAL SCOPE MODAL (Smooth Animation + Strict Background Scroll Lock) -->
+  <!-- ===================================================================== -->
+  <div id="serviceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modalTitle">Service Specification</h3>
+        <button type="button" class="modal-close" onclick="closeServiceModal()" aria-label="Close">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p id="modalDesc" class="modal-overview"></p>
+        <div class="modal-subhead" data-i18n="modal_deliverables">Technical Scope &amp; Deliverables</div>
+        <ul id="modalBullets" class="modal-list"></ul>
+        <div class="modal-footer">
+          <span style="font-size: 0.8rem; color: var(--ink-muted);" data-i18n="modal_note">Available for shipyard, coastal, and inland deployment across Egypt.</span>
+          <button type="button" onclick="inquireFromModal()" class="btn-wipe btn-wipe-primary">
+            <span data-i18n="modal_cta">Inquire About This Service</span>
+            <span class="wipe-arrow rtl-flip">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT APPLICATION LOGIC                                  -->
+  <!-- ===================================================================== -->
+  <script src="script.js"></script>
+
+</body>
+</html>
