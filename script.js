@@ -179,6 +179,7 @@ const translations = {
     c_7_name: "Arab Co. for Land Reclamation",
     c_7_sub: "Misr Future Authority",
     c_7_tip: "Arab Company for Land Reclamation (Misr Future Authority)",
+    c_8_tip: "AHK Integrated Services — Energy & Industrial EPC",
 
     // Contact & Form
     contact_kicker: "Contact Us",
@@ -390,6 +391,7 @@ const translations = {
     c_7_name: "الشركة العربية لاستصلاح الأراضي",
     c_7_sub: "جهاز مستقبل مصر",
     c_7_tip: "الشركة العربية لاستصلاح الأراضي (جهاز مستقبل مصر)",
+    c_8_tip: "إيه إتش كيه للخدمات المتكاملة — الطاقة والمشروعات الصناعية",
 
     // Contact & Form
     contact_kicker: "تواصل معنا",
