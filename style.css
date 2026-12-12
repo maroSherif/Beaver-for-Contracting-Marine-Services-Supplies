@@ -3785,23 +3785,13 @@ html[dir="rtl"] .logo-track {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 @media (min-width: 1024px) {
   .contact-grid {
     grid-template-columns: 5fr 7fr;
     gap: clamp(3rem, 5vw, 5.25rem);
-  }
-
-  .contact-info {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-  }
-
-  .contact-info .map-frame {
-    margin-top: auto;
   }
 }
 
