@@ -2,6 +2,7 @@ const projectPageTranslations = {
   en: {
     brandSub: "Contracting, Marine Services & Supplies",
     home: "BEAVER home",
+    homeLink: "Home",
     languageSwitcher: "Language Switcher",
     backToProjects: "All projects",
     galleryKicker: "Project archive",
@@ -24,10 +25,13 @@ const projectPageTranslations = {
     sandblastingDescription: "Surface preparation and protective coating works.",
     weldingTitle: "Welding Works",
     weldingDescription: "Marine and industrial welding work.",
+    dredgingTitle: "Dredging Works",
+    dredgingDescription: "Dredging vessels and waterway clearing operations.",
   },
   ar: {
     brandSub: "للمقاولات والخدمات البحرية والتوريدات",
     home: "الصفحة الرئيسية لبيفر",
+    homeLink: "الرئيسية",
     languageSwitcher: "اختيار اللغة",
     backToProjects: "العودة إلى المشروعات",
     galleryKicker: "أرشيف المشروع",
@@ -50,6 +54,8 @@ const projectPageTranslations = {
     sandblastingDescription: "تجهيز الأسطح وأعمال الدهانات الواقية.",
     weldingTitle: "أعمال اللحام",
     weldingDescription: "أعمال اللحام البحرية والصناعية.",
+    dredgingTitle: "أعمال التكريك",
+    dredgingDescription: "أعمال التكريك وإزالة الرواسب من المجاري المائية.",
   }
 };
 
@@ -59,17 +65,24 @@ const projectPageData = {
     titleKey: "liningTitle",
     descriptionKey: "liningDescription",
     imageFolder: "Lining works",
-    imageNumbers: Array.from({ length: 23 }, (_, index) => index + 1)
+    imageNumbers: Array.from({ length: 20 }, (_, index) => index + 1)
+  },
+  dredging: {
+    reference: "02",
+    titleKey: "dredgingTitle",
+    descriptionKey: "dredgingDescription",
+    imageFolder: "Dredging works",
+    imageNumbers: Array.from({ length: 3 }, (_, index) => index + 1)
   },
   sandblasting: {
-    reference: "02",
+    reference: "03",
     titleKey: "sandblastingTitle",
     descriptionKey: "sandblastingDescription",
     imageFolder: "Sandblasting and painting works",
     imageNumbers: Array.from({ length: 79 }, (_, index) => index + 1)
   },
   welding: {
-    reference: "03",
+    reference: "04",
     titleKey: "weldingTitle",
     descriptionKey: "weldingDescription",
     imageFolder: "Welding works",
@@ -94,9 +107,6 @@ const projectShowcaseCover = document.getElementById("projectShowcaseCover");
 const projectPhotoGrid = document.getElementById("projectPhotoGrid");
 const projectCoverOpen = document.getElementById("projectCoverOpen");
 const projectCoverImage = document.getElementById("projectCoverImage");
-const projectCoverCaption = document.getElementById("projectCoverCaption");
-const projectCoverPrev = document.getElementById("projectCoverPrev");
-const projectCoverNext = document.getElementById("projectCoverNext");
 const projectLightbox = document.getElementById("projectLightbox");
 const projectLightboxImage = document.getElementById("projectLightboxImage");
 const projectLightboxCounter = document.getElementById("projectLightboxCounter");
@@ -104,6 +114,7 @@ const projectLightboxPrev = document.querySelector("[data-lightbox-prev]");
 const projectLightboxNext = document.querySelector("[data-lightbox-next]");
 const projectBackLink = document.getElementById("projectBackLink");
 const projectHomeLink = document.querySelector(".project-page-brand");
+const projectHomeNavLink = document.querySelector("[data-project-home]");
 let activePhotoIndex = 0;
 let touchStartX = null;
 
@@ -133,8 +144,6 @@ function setProjectPageLanguage(language) {
 
   projectLightboxPrev.querySelector("span").textContent = language === "ar" ? "\u203A" : "\u2039";
   projectLightboxNext.querySelector("span").textContent = language === "ar" ? "\u2039" : "\u203A";
-  projectCoverPrev.querySelector("span").textContent = language === "ar" ? "\u2192" : "\u2190";
-  projectCoverNext.querySelector("span").textContent = language === "ar" ? "\u2190" : "\u2192";
 
   if (project) {
     projectTitle.textContent = translation[project.titleKey];
@@ -158,6 +167,7 @@ function setProjectPageLanguage(language) {
 
   projectBackLink.href = `../index.html?lang=${language}#projects`;
   projectHomeLink.href = `../index.html?lang=${language}`;
+  projectHomeNavLink.href = `../index.html?lang=${language}`;
 }
 
 function getProjectPhotoPath(imageNumber) {
@@ -177,8 +187,6 @@ function renderProjectPhotos() {
   const numberFormat = new Intl.NumberFormat(activeProjectPageLanguage === "ar" ? "ar-EG" : "en-US", { minimumIntegerDigits: 2 });
   projectReference.textContent = `${translation.projectFile} / ${numberFormat.format(Number(project.reference))}`;
   activePhotoIndex = 0;
-  projectCoverPrev.hidden = project.imageNumbers.length < 2;
-  projectCoverNext.hidden = project.imageNumbers.length < 2;
   showProjectPhoto(activePhotoIndex);
 
   project.imageNumbers.slice(1).forEach((imageNumber) => {
@@ -223,7 +231,6 @@ function showProjectPhoto(index) {
   const imageAlt = `${translation[project.titleKey]} — ${translation.photoLabel} ${numberFormat.format(imageNumber)}`;
   projectCoverImage.src = imagePath;
   projectCoverImage.alt = imageAlt;
-  projectCoverCaption.textContent = `${numberFormat.format(activePhotoIndex + 1)} / ${numberFormat.format(project.imageNumbers.length)}`;
   projectCoverOpen.setAttribute("data-photo-number", String(imageNumber));
   projectCoverOpen.setAttribute("aria-label", `${translation.photoLabel} ${numberFormat.format(imageNumber)}`);
   projectLightboxImage.src = imagePath;
@@ -242,25 +249,6 @@ function openProjectPhoto(imageNumber) {
 projectCoverOpen.addEventListener("click", () => {
   openProjectPhoto(projectCoverOpen.getAttribute("data-photo-number"));
 });
-
-projectCoverPrev.addEventListener("click", () => showProjectPhoto(activePhotoIndex - 1));
-projectCoverNext.addEventListener("click", () => showProjectPhoto(activePhotoIndex + 1));
-
-projectShowcaseCover.addEventListener("touchstart", (event) => {
-  touchStartX = event.changedTouches[0].clientX;
-}, { passive: true });
-
-projectShowcaseCover.addEventListener("touchend", (event) => {
-  if (touchStartX === null) return;
-
-  const distance = event.changedTouches[0].clientX - touchStartX;
-  touchStartX = null;
-  if (Math.abs(distance) < 45) return;
-
-  const isRtl = document.documentElement.dir === "rtl";
-  const movedForward = isRtl ? distance > 0 : distance < 0;
-  showProjectPhoto(activePhotoIndex + (movedForward ? 1 : -1));
-}, { passive: true });
 
 projectPhotoGrid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-photo-number]");

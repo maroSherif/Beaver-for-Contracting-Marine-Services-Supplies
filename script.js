@@ -106,17 +106,24 @@ const translations = {
     srv_7_title: "Rehabilitation & Lining of Canals",
     srv_7_desc: "Civil earthworks, slope stabilization, and reinforced concrete canal lining — including our executed project for the Arab Company for Land Reclamation (Misr Future Authority) in Fuwwah, Kafr El-Sheikh.",
     srv_specs_btn: "Technical Scope",
+    services_navigation: "Service card navigation",
+    services_previous: "Previous",
+    services_next: "Next",
 
     // Selected Projects
     projects_kicker: "Selected Projects",
     projects_title: "Work on the Ground",
     projects_intro: "A closer look at our completed work and project files.",
     projects_archive_label: "PROJECT FOLDERS",
-    projects_archive_count: "3 project folders · 106 photographs",
+    projects_archive_count: "4 project folders · 106 photographs",
     project_lining_type: "CIVIL WORKS",
     project_lining_title: "Canal Lining Works",
-    project_lining_count: "23 project photos",
+    project_lining_count: "20 project photos",
     project_lining_desc: "Concrete lining and canal rehabilitation.",
+    project_dredging_type: "MARINE WORKS",
+    project_dredging_title: "Dredging Works",
+    project_dredging_count: "3 project photos",
+    project_dredging_desc: "Dredging vessels and waterway clearing operations.",
     project_sandblast_type: "SURFACE TREATMENT",
     project_sandblast_title: "Sandblasting & Painting Works",
     project_sandblast_count: "79 project photos",
@@ -310,17 +317,24 @@ const translations = {
     srv_7_title: "تأهيل وتبطين الترع",
     srv_7_desc: "الأعمال المدنية وتثبيت الميول وتبطين الترع بالخرسانة المسلحة — ومن أبرزها المشروع المنفذ لصالح الشركة العربية لاستصلاح الأراضي (جهاز مستقبل مصر) في مركز فوه بمحافظة كفر الشيخ.",
     srv_specs_btn: "النطاق الفني",
+    services_navigation: "التنقل بين بطاقات الخدمات",
+    services_previous: "السابق",
+    services_next: "التالي",
 
     // Selected Projects
     projects_kicker: "نماذج من أعمالنا",
     projects_title: "مشروعات على أرض الواقع",
     projects_intro: "لقطات من الأعمال المنفذة وملفات مشروعاتنا.",
     projects_archive_label: "مجلدات المشروعات",
-    projects_archive_count: "٣ مجلدات للمشروعات · ١٠٦ صور",
+    projects_archive_count: "٤ مجلدات للمشروعات · ١٠٦ صور",
     project_lining_type: "أعمال مدنية",
     project_lining_title: "أعمال تبطين الترع",
-    project_lining_count: "٢٣ صورة للمشروع",
+    project_lining_count: "٢٠ صورة للمشروع",
     project_lining_desc: "أعمال تبطين الخرسانة وتأهيل الترع.",
+    project_dredging_type: "أعمال بحرية",
+    project_dredging_title: "أعمال التكريك",
+    project_dredging_count: "٣ صور للمشروع",
+    project_dredging_desc: "أعمال التكريك وإزالة الرواسب من المجاري المائية.",
     project_sandblast_type: "معالجة الأسطح",
     project_sandblast_title: "أعمال الترميل والدهان",
     project_sandblast_count: "٧٩ صورة للمشروع",
@@ -976,6 +990,29 @@ function initializeServicesHorizontalScroll() {
   }
 }
 
+function initializeServiceCardControls() {
+  const track = document.querySelector(".services-grid");
+  if (!track) return;
+
+  document.querySelectorAll("[data-service-scroll]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const firstCard = track.querySelector(".srv-card");
+      if (!firstCard) return;
+
+      const trackStyles = window.getComputedStyle(track);
+      const gap = Number.parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
+      const direction = document.documentElement.dir === "rtl" ? -1 : 1;
+      const movement = button.getAttribute("data-service-scroll") === "next" ? 1 : -1;
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+      track.scrollBy({
+        left: direction * movement * (firstCard.getBoundingClientRect().width + gap),
+        behavior
+      });
+    });
+  });
+}
+
 /* ==========================================================================
    7. Unified Event Listeners (Scroll, Resize, Keyboard & Init)
    ========================================================================== */
@@ -1018,7 +1055,9 @@ window.addEventListener("resize", () => {
 function playSiteIntro() {
   const intro = document.getElementById("siteIntro");
   if (!intro || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  if (sessionStorage.getItem("beaverSiteIntroPlayed") === "true") return;
 
+  sessionStorage.setItem("beaverSiteIntroPlayed", "true");
   const previousOverflow = document.body.style.overflow;
   intro.classList.add("is-active");
   document.body.style.overflow = "hidden";
@@ -1097,6 +1136,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   initializeFloatingLabels();
   initializeServicesHorizontalScroll();
+  initializeServiceCardControls();
   playSiteIntro();
   initializeScrollReveals();
   initializeScrollyReveal();
