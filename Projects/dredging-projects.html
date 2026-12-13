@@ -34,12 +34,14 @@
 <body class="project-gallery-page" data-project="dredging">
   <header class="project-page-header">
     <div class="container project-page-header-inner">
+      <a class="page-back-arrow" href="../index.html?lang=en#projects" data-project-back aria-label="Back to projects" data-page-i18n-aria-label="backToProjects">
+        <span aria-hidden="true">&larr;</span>
+      </a>
       <a class="project-page-brand" href="../index.html" aria-label="BEAVER home" data-page-i18n-aria-label="home">
         <span class="project-page-brand-name">BEAVER<span class="wordmark-dot"></span></span>
         <span class="project-page-brand-sub" data-page-i18n="brandSub">Contracting, Marine Services &amp; Supplies</span>
       </a>
       <div class="project-page-header-actions">
-        <a class="project-page-home" data-project-home href="../index.html" data-page-i18n="homeLink">Home</a>
         <div class="lang-pill" role="group" aria-label="Language Switcher" data-page-i18n-aria-label="languageSwitcher">
           <button type="button" class="lang-opt active" data-page-language="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-opt" data-page-language="ar" aria-pressed="false">عربي</button>
@@ -50,10 +52,6 @@
 
   <main class="container project-page-main">
     <div class="project-page-topline">
-      <a id="projectBackLink" class="project-page-back" href="../index.html#projects">
-        <span class="rtl-flip" aria-hidden="true">&larr;</span>
-        <span data-page-i18n="backToProjects">All projects</span>
-      </a>
       <span id="projectReference" class="project-page-reference">PROJECT FILE</span>
     </div>
 
@@ -93,10 +91,45 @@
     </section>
   </main>
 
-  <footer class="project-page-footer">
+  <footer class="site-footer">
     <div class="container">
-      <span>BEAVER<span class="wordmark-dot"></span></span>
-      <span data-page-i18n="footerLine">Contracting, Marine Services &amp; Supplies · Alexandria, Egypt</span>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">BEAVER<span class="wordmark-dot"></span></div>
+          <p class="footer-brand-desc" data-page-i18n="footerAbout">Beaver for Contracting, Marine Services &amp; Supplies. General Partnership established in 2019 in Alexandria, Egypt — delivering specialized contracting, marine engineering, and industrial supplies.</p>
+        </div>
+        <div>
+          <h2 class="footer-col-title" data-page-i18n="footerNavTitle">Navigation</h2>
+          <ul class="footer-list">
+            <li><a href="../index.html?lang=en#home" data-footer-anchor="home" data-page-i18n="navHome">Home</a></li>
+            <li><a href="../index.html?lang=en#about" data-footer-anchor="about" data-page-i18n="navAbout">About</a></li>
+            <li><a href="../index.html?lang=en#services" data-footer-anchor="services" data-page-i18n="navServices">Services</a></li>
+            <li><a href="../index.html?lang=en#projects" data-footer-anchor="projects" data-page-i18n="navProjects">Projects</a></li>
+            <li><a href="../index.html?lang=en#contact" data-footer-anchor="contact" data-page-i18n="navContact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title" data-page-i18n="footerActivitiesTitle">Core Activities</h2>
+          <ul class="footer-list">
+            <li><a href="../index.html?lang=en#services" data-footer-anchor="services" data-page-i18n="serviceBlasting">Ship Sandblasting &amp; Painting</a></li>
+            <li><a href="../index.html?lang=en#services" data-footer-anchor="services" data-page-i18n="serviceWelding">Underwater Cutting &amp; Welding</a></li>
+            <li><a href="../index.html?lang=en#services" data-footer-anchor="services" data-page-i18n="serviceDredging">Clearing &amp; Dredging</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-title" data-page-i18n="footerContactTitle">Contact</h2>
+          <ul class="footer-list">
+            <li data-page-i18n="footerLocation">Alexandria, Egypt</li>
+            <li><a href="tel:+201008200712" dir="ltr">+20 100 820 0712</a></li>
+            <li><a href="mailto:info@beaver-cms.com" dir="ltr">info@beaver-cms.com</a></li>
+            <li><a href="https://www.beaver-cms.com" target="_blank" rel="noopener noreferrer" dir="ltr">www.beaver-cms.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-page-i18n="footerCopy">&copy; 2026 Beaver for Contracting, Marine Services &amp; Supplies. All Rights Reserved.</span>
+        <span data-page-i18n="footerReg">General Partnership • Established 2019 • Alexandria, Egypt</span>
+      </div>
     </div>
   </footer>
 

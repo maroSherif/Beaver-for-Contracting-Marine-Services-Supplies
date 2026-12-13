@@ -2,7 +2,6 @@ const projectPageTranslations = {
   en: {
     brandSub: "Contracting, Marine Services & Supplies",
     home: "BEAVER home",
-    homeLink: "Home",
     languageSwitcher: "Language Switcher",
     backToProjects: "All projects",
     galleryKicker: "Project archive",
@@ -18,7 +17,21 @@ const projectPageTranslations = {
     photoCount: (count) => `${new Intl.NumberFormat("en-US").format(count)} project ${count === 1 ? "photo" : "photos"}`,
     notFoundTitle: "Project not found",
     notFoundMessage: "This project folder is unavailable. Return to the projects section to choose another folder.",
-    footerLine: "Contracting, Marine Services & Supplies · Alexandria, Egypt",
+    footerAbout: "Beaver for Contracting, Marine Services & Supplies. General Partnership established in 2019 in Alexandria, Egypt — delivering specialized contracting, marine engineering, and industrial supplies.",
+    footerNavTitle: "Navigation",
+    footerActivitiesTitle: "Core Activities",
+    footerContactTitle: "Contact",
+    navHome: "Home",
+    navAbout: "About",
+    navServices: "Services",
+    navProjects: "Projects",
+    navContact: "Contact",
+    serviceBlasting: "Ship Sandblasting & Painting",
+    serviceWelding: "Underwater Cutting & Welding",
+    serviceDredging: "Clearing & Dredging",
+    footerLocation: "Alexandria, Egypt",
+    footerCopy: "© 2026 Beaver for Contracting, Marine Services & Supplies. All Rights Reserved.",
+    footerReg: "General Partnership • Established 2019 • Alexandria, Egypt",
     liningTitle: "Canal Lining Works",
     liningDescription: "Concrete canal lining and rehabilitation works.",
     sandblastingTitle: "Sandblasting & Painting Works",
@@ -31,7 +44,6 @@ const projectPageTranslations = {
   ar: {
     brandSub: "للمقاولات والخدمات البحرية والتوريدات",
     home: "الصفحة الرئيسية لبيفر",
-    homeLink: "الرئيسية",
     languageSwitcher: "اختيار اللغة",
     backToProjects: "العودة إلى المشروعات",
     galleryKicker: "أرشيف المشروع",
@@ -47,7 +59,21 @@ const projectPageTranslations = {
     photoCount: (count) => `${new Intl.NumberFormat("ar-EG").format(count)} ${count === 1 ? "صورة للمشروع" : count < 11 ? "صور للمشروع" : "صورة للمشروع"}`,
     notFoundTitle: "المشروع غير موجود",
     notFoundMessage: "مجلد المشروع المطلوب غير متاح. ارجع إلى قسم المشروعات لاختيار مجلد آخر.",
-    footerLine: "للمقاولات والخدمات البحرية والتوريدات · الإسكندرية، مصر",
+    footerAbout: "شركة بيفر للمقاولات والخدمات البحرية والتوريدات. شركة تضامن تأسست عام ٢٠١٩ في الإسكندرية، مصر — متخصصة في المقاولات والخدمات البحرية والتوريدات الصناعية.",
+    footerNavTitle: "روابط سريعة",
+    footerActivitiesTitle: "الأنشطة الرئيسية",
+    footerContactTitle: "بيانات الاتصال",
+    navHome: "الرئيسية",
+    navAbout: "من نحن",
+    navServices: "خدماتنا",
+    navProjects: "مشروعاتنا",
+    navContact: "تواصل معنا",
+    serviceBlasting: "أعمال الترميل والدهانات للسفن",
+    serviceWelding: "القطع واللحام تحت الماء",
+    serviceDredging: "أعمال التطهير والتكريك",
+    footerLocation: "الإسكندرية، مصر",
+    footerCopy: "© ٢٠٢٦ شركة بيفر للمقاولات والخدمات البحرية والتوريدات. جميع الحقوق محفوظة.",
+    footerReg: "شركة تضامن • تأسست ٢٠١٩ • الإسكندرية، مصر",
     liningTitle: "أعمال تبطين الترع",
     liningDescription: "أعمال تبطين الترع بالخرسانة وإعادة تأهيلها.",
     sandblastingTitle: "أعمال الترميل والدهان",
@@ -112,9 +138,8 @@ const projectLightboxImage = document.getElementById("projectLightboxImage");
 const projectLightboxCounter = document.getElementById("projectLightboxCounter");
 const projectLightboxPrev = document.querySelector("[data-lightbox-prev]");
 const projectLightboxNext = document.querySelector("[data-lightbox-next]");
-const projectBackLink = document.getElementById("projectBackLink");
 const projectHomeLink = document.querySelector(".project-page-brand");
-const projectHomeNavLink = document.querySelector("[data-project-home]");
+const projectBackLink = document.querySelector("[data-project-back]");
 let activePhotoIndex = 0;
 let touchStartX = null;
 
@@ -167,7 +192,9 @@ function setProjectPageLanguage(language) {
 
   projectBackLink.href = `../index.html?lang=${language}#projects`;
   projectHomeLink.href = `../index.html?lang=${language}`;
-  projectHomeNavLink.href = `../index.html?lang=${language}`;
+  document.querySelectorAll("[data-footer-anchor]").forEach((link) => {
+    link.href = `../index.html?lang=${language}#${link.getAttribute("data-footer-anchor")}`;
+  });
 }
 
 function getProjectPhotoPath(imageNumber) {
