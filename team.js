@@ -23,7 +23,7 @@ const teamPageTranslations = {
     serviceDredging: "Clearing & Dredging",
     footerCopy: "© 2026 Beaver for Contracting, Marine Services & Supplies. All Rights Reserved.",
     footerReg: "General Partnership • Established 2019 • Alexandria, Egypt",
-    sherifName: "Eng.Sherif Shaker",
+    sherifName: "Eng. Sherif Shaker",
     mohamedName: "Eng. Mohamed Menoufi",
     ahmedName: "Cap. Ahmed Samir",
     sherifAlt: "Eng. Sherif Shaker",
