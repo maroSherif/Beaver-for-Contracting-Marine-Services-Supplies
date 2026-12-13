@@ -29,7 +29,8 @@ const teamPageTranslations = {
     sherifAlt: "Eng. Sherif Shaker",
     mohamedAlt: "Eng. Mohamed Menoufi",
     ahmedAlt: "Cap. Ahmed Samir",
-    founderRole: "Co-Founder & General Partner",
+    sherifRole: "G.M - Operations",
+    menoufiRole: "Project Manager",
     marineManager: "Marine Manager",
   },
   ar: {
@@ -62,7 +63,8 @@ const teamPageTranslations = {
     sherifAlt: "مهندس شريف شاكر",
     mohamedAlt: "مهندس محمد المنوفي",
     ahmedAlt: "قبطان أحمد سمير",
-    founderRole: "شريك مؤسس ومدير متضامن",
+    sherifRole: "مدير العمليات",
+    menoufiRole: "مدير المشروع",
     marineManager: "مدير القطاع البحري",
   },
 };
