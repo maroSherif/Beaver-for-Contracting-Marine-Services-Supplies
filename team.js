@@ -34,6 +34,9 @@ const teamPageTranslations = {
     sherifRole: "G.M - Operations",
     menoufiRole: "Project Manager",
     marineManager: "Marine Manager",
+    karimName: "Cap. Karim Abdelmaged Kassem",
+    karimAlt: "Cap. Karim Abdelmaged Kassem",
+    karimRole: "Subsea Operations Manager",
   },
   ar: {
     brandSub: "للمقاولات والخدمات البحرية والتوريدات",
@@ -70,6 +73,9 @@ const teamPageTranslations = {
     sherifRole: "مدير العمليات",
     menoufiRole: "مدير المشروع",
     marineManager: "مدير القطاع البحري",
+    karimName: "قبطان كريم عبد الماجد قاسم",
+    karimAlt: "قبطان كريم عبد الماجد قاسم",
+    karimRole: "مدير العمليات البحرية",
   },
 };
 
