@@ -4455,7 +4455,6 @@ html[dir="rtl"] .form-submit-row {
   width: 2.8rem;
   height: 2.8rem;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 50%;
   background: #FFFFFF;
   color: var(--copper-600);
