@@ -90,29 +90,25 @@ const projectPageData = {
     reference: "01",
     titleKey: "liningTitle",
     descriptionKey: "liningDescription",
-    imageFolder: "Lining works",
-    imageNumbers: Array.from({ length: 20 }, (_, index) => index + 1)
+    imageFolder: "Lining works"
   },
   dredging: {
     reference: "02",
     titleKey: "dredgingTitle",
     descriptionKey: "dredgingDescription",
-    imageFolder: "Dredging works",
-    imageNumbers: Array.from({ length: 3 }, (_, index) => index + 1)
+    imageFolder: "Dredging works"
   },
   sandblasting: {
     reference: "03",
     titleKey: "sandblastingTitle",
     descriptionKey: "sandblastingDescription",
-    imageFolder: "Sandblasting and painting works",
-    imageNumbers: Array.from({ length: 79 }, (_, index) => index + 1)
+    imageFolder: "Sandblasting and painting works"
   },
   welding: {
     reference: "04",
     titleKey: "weldingTitle",
     descriptionKey: "weldingDescription",
-    imageFolder: "Welding works",
-    imageNumbers: Array.from({ length: 4 }, (_, index) => index + 1)
+    imageFolder: "Welding works"
   }
 };
 
@@ -142,6 +138,9 @@ const projectHomeLink = document.querySelector(".project-page-brand");
 const projectBackLink = document.querySelector("[data-project-back]");
 let activePhotoIndex = 0;
 let touchStartX = null;
+let discoveredPhotos = [];
+const discoveredPhotoCache = new Map();
+const supportedImageExtensions = ["jpeg", "jpg", "png", "webp"];
 
 function setProjectPageLanguage(language) {
   const translation = projectPageTranslations[language];
@@ -173,7 +172,7 @@ function setProjectPageLanguage(language) {
   if (project) {
     projectTitle.textContent = translation[project.titleKey];
     projectDescription.textContent = translation[project.descriptionKey];
-    projectPhotoCount.textContent = translation.photoCount(project.imageNumbers.length);
+    projectPhotoCount.textContent = translation.photoCount(discoveredPhotos.length);
     projectShowcase.hidden = false;
     projectShowcaseCover.hidden = false;
     projectPhotoSection.hidden = false;
@@ -197,11 +196,55 @@ function setProjectPageLanguage(language) {
   });
 }
 
-function getProjectPhotoPath(imageNumber) {
-  return `../Attachements/${encodeURIComponent(project.imageFolder)}/${imageNumber}.jpeg`;
+function getProjectPhotoPath(photo) {
+  return `../Attachements/${encodeURIComponent(project.imageFolder)}/${photo.number}.${photo.extension}`;
 }
 
-function renderProjectPhotos() {
+function probeImage(photoNumber) {
+  return new Promise((resolve) => {
+    let extensionIndex = 0;
+
+    const tryNextExtension = () => {
+      if (extensionIndex >= supportedImageExtensions.length) {
+        resolve(null);
+        return;
+      }
+
+      const extension = supportedImageExtensions[extensionIndex++];
+      const path = `../Attachements/${encodeURIComponent(project.imageFolder)}/${photoNumber}.${extension}`;
+      const image = new Image();
+      image.onload = () => resolve({ number: photoNumber, extension });
+      image.onerror = tryNextExtension;
+      image.src = path;
+    };
+
+    tryNextExtension();
+  });
+}
+
+async function discoverProjectPhotos() {
+  if (discoveredPhotoCache.has(projectKey)) {
+    return discoveredPhotoCache.get(projectKey);
+  }
+
+  const photos = [];
+  let consecutiveMisses = 0;
+
+  for (let photoNumber = 1; photoNumber <= 200 && consecutiveMisses < 3; photoNumber += 1) {
+    const photo = await probeImage(photoNumber);
+    if (photo) {
+      photos.push(photo);
+      consecutiveMisses = 0;
+    } else {
+      consecutiveMisses += 1;
+    }
+  }
+
+  discoveredPhotoCache.set(projectKey, photos);
+  return photos;
+}
+
+async function renderProjectPhotos() {
   if (!project) {
     const translation = projectPageTranslations[activeProjectPageLanguage];
     projectPageStatusTitle.textContent = translation.notFoundTitle;
@@ -211,23 +254,26 @@ function renderProjectPhotos() {
   }
 
   const translation = projectPageTranslations[activeProjectPageLanguage];
+  discoveredPhotos = await discoverProjectPhotos();
+  projectPhotoGrid.replaceChildren();
   const numberFormat = new Intl.NumberFormat(activeProjectPageLanguage === "ar" ? "ar-EG" : "en-US", { minimumIntegerDigits: 2 });
   projectReference.textContent = `${translation.projectFile} / ${numberFormat.format(Number(project.reference))}`;
+  projectPhotoCount.textContent = translation.photoCount(discoveredPhotos.length);
   activePhotoIndex = 0;
   showProjectPhoto(activePhotoIndex);
 
-  project.imageNumbers.slice(1).forEach((imageNumber) => {
+  discoveredPhotos.slice(1).forEach((photo) => {
     const figure = document.createElement("figure");
     figure.className = "project-photo-card";
 
     const openButton = document.createElement("button");
     openButton.className = "project-photo-open";
     openButton.type = "button";
-    openButton.setAttribute("data-photo-number", String(imageNumber));
+    openButton.setAttribute("data-photo-number", String(photo.number));
 
     const image = document.createElement("img");
-    image.src = getProjectPhotoPath(imageNumber);
-    image.alt = `${translation[project.titleKey]} — ${translation.photoLabel} ${numberFormat.format(imageNumber)}`;
+    image.src = getProjectPhotoPath(photo);
+    image.alt = `${translation[project.titleKey]} — ${translation.photoLabel} ${numberFormat.format(photo.number)}`;
     image.loading = "lazy";
     image.decoding = "async";
     openButton.appendChild(image);
@@ -247,26 +293,26 @@ document.querySelectorAll("[data-page-language]").forEach((button) => {
 });
 
 function showProjectPhoto(index) {
-  if (!project || project.imageNumbers.length === 0) return;
+  if (!project || discoveredPhotos.length === 0) return;
 
-  activePhotoIndex = (index + project.imageNumbers.length) % project.imageNumbers.length;
+  activePhotoIndex = (index + discoveredPhotos.length) % discoveredPhotos.length;
   const translation = projectPageTranslations[activeProjectPageLanguage];
   const numberFormat = new Intl.NumberFormat(activeProjectPageLanguage === "ar" ? "ar-EG" : "en-US", { minimumIntegerDigits: 2 });
-  const imageNumber = project.imageNumbers[activePhotoIndex];
+  const photo = discoveredPhotos[activePhotoIndex];
 
-  const imagePath = getProjectPhotoPath(imageNumber);
-  const imageAlt = `${translation[project.titleKey]} — ${translation.photoLabel} ${numberFormat.format(imageNumber)}`;
+  const imagePath = getProjectPhotoPath(photo);
+  const imageAlt = `${translation[project.titleKey]} — ${translation.photoLabel} ${numberFormat.format(photo.number)}`;
   projectCoverImage.src = imagePath;
   projectCoverImage.alt = imageAlt;
-  projectCoverOpen.setAttribute("data-photo-number", String(imageNumber));
-  projectCoverOpen.setAttribute("aria-label", `${translation.photoLabel} ${numberFormat.format(imageNumber)}`);
+  projectCoverOpen.setAttribute("data-photo-number", String(photo.number));
+  projectCoverOpen.setAttribute("aria-label", `${translation.photoLabel} ${numberFormat.format(photo.number)}`);
   projectLightboxImage.src = imagePath;
   projectLightboxImage.alt = imageAlt;
-  projectLightboxCounter.textContent = `${numberFormat.format(activePhotoIndex + 1)} / ${numberFormat.format(project.imageNumbers.length)}`;
+  projectLightboxCounter.textContent = `${numberFormat.format(activePhotoIndex + 1)} / ${numberFormat.format(discoveredPhotos.length)}`;
 }
 
 function openProjectPhoto(imageNumber) {
-  const photoIndex = project.imageNumbers.indexOf(Number(imageNumber));
+  const photoIndex = discoveredPhotos.findIndex((photo) => photo.number === Number(imageNumber));
   if (photoIndex < 0) return;
 
   showProjectPhoto(photoIndex);

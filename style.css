@@ -3526,10 +3526,6 @@ html[dir="rtl"] .why-cell::before {
   will-change: transform;
 }
 
-html[dir="rtl"] .logo-track {
-  animation: logoScrollRTL 32s linear infinite;
-}
-
 .logo-marquee:hover .logo-track {
   animation-play-state: paused;
 }
@@ -3545,11 +3541,6 @@ html[dir="rtl"] .logo-track {
 @keyframes logoScrollLTR {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
-}
-
-@keyframes logoScrollRTL {
-  from { transform: translate3d(-50%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
 }
 
 .logo-item {
