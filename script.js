@@ -16,7 +16,7 @@ const translations = {
 
     // Hero Slider
     s1_tag: "Alexandria Maritime Hub • Est. 2019",
-    s1_title: "Marine Capability. Industrial Execution.",
+    s1_title: "BEAVER Marine Contracting & Industrial Execution",
     s1_lead: "Specialized ship repair, structural steel renewal, and heavy marine contracting for Egypt’s leading shipyards and national authorities.",
     s2_tag: "Above-Water & Subsea Precision",
     s2_title: "Certified Hull & Underwater Engineering",
@@ -227,7 +227,7 @@ const translations = {
 
     // Hero Slider
     s1_tag: "المركز البحري بالإسكندرية • تأسست ٢٠١٩",
-    s1_title: "قدرات بحرية. تنفيذ صناعي متقن.",
+    s1_title: "بيفر للمقاولات البحرية والتنفيذ الصناعي المتقن",
     s1_lead: "خدمات متخصصة في إصلاح السفن وتجديد الهياكل المعدنية والمقاولات البحرية لكبرى الترسانات والهيئات الوطنية في مصر.",
     s2_tag: "دقة هندسية فوق وتحت سطح الماء",
     s2_title: "أعمال الهياكل واللحام الغاطس المعتمد",
@@ -707,6 +707,19 @@ function setLanguage(lang) {
 
   const dict = translations[lang];
   if (dict) {
+    if (lang === "ar") {
+      document.title = "بيفر CMS | المقاولات البحرية وإصلاح السفن والخدمات الصناعية";
+      const description = document.querySelector('meta[name="description"]');
+      if (description) {
+        description.setAttribute("content", "بيفر CMS للمقاولات البحرية وإصلاح السفن واللحام تحت الماء والتكريك والترميل والدهانات والتوريدات الصناعية في الإسكندرية، مصر.");
+      }
+    } else {
+      document.title = "BEAVER CMS | Marine Contracting, Ship Repair & Industrial Services";
+      const description = document.querySelector('meta[name="description"]');
+      if (description) {
+        description.setAttribute("content", "BEAVER CMS provides marine contracting, ship repair, underwater welding, dredging, sandblasting, painting and industrial supplies in Alexandria, Egypt.");
+      }
+    }
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (dict[key]) {
