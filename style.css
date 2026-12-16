@@ -3511,6 +3511,7 @@ html[dir="rtl"] .why-cell::before {
 
 .logo-marquee {
   position: relative;
+  direction: ltr;
   margin-top: 2.5rem;
   overflow: hidden;
   padding: 3.25rem 0 1.25rem;
@@ -3521,6 +3522,7 @@ html[dir="rtl"] .why-cell::before {
 .logo-track {
   display: flex;
   align-items: center;
+  direction: ltr;
   width: max-content;
   animation: logoScrollLTR 32s linear infinite;
   will-change: transform;
@@ -3533,6 +3535,7 @@ html[dir="rtl"] .why-cell::before {
 .logo-group {
   display: flex;
   align-items: center;
+  direction: ltr;
   flex-shrink: 0;
   gap: 4.5rem;
   padding-inline-end: 4.5rem;
