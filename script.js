@@ -943,7 +943,7 @@ async function handleFormSubmit(e) {
       body: JSON.stringify({
         access_key: "a6cef653-a0ed-43a3-8939-314064427fd4",
         subject: `New Inquiry - ${val("fService")} - ${val("fName")}`,
-        from_name: "Beaver - Inquiry",
+        from_name: "Beaver Inquiries",
         replyto: val("fEmail"),
         "Full Name": val("fName"),
         Company: val("fOrg"),
