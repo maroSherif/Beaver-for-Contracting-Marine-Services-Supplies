@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.beaver-cms.com/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.beaver-cms.com/" />
@@ -11,8 +11,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.beaver-cms.com/" />
   </url>
   <url>
-    <loc>https://www.beaver-cms.com/team.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://www.beaver-cms.com/Team/team.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -37,6 +37,18 @@
   <url>
     <loc>https://www.beaver-cms.com/Projects/welding-projects.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.beaver-cms.com/Projects/diving-projects.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.beaver-cms.com/Projects/electromechanical-projects.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.beaver-cms.com/sitemap.xml
+Sitemap: https://www.beaver-cms.com/Sitemap/sitemap.xml

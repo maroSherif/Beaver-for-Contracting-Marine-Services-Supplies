@@ -109,7 +109,7 @@ function setTeamPageLanguage(language) {
     if (translation[key]) element.setAttribute("alt", translation[key]);
   });
 
-  const homeUrl = `index.html?lang=${language}`;
+  const homeUrl = `../index.html?lang=${language}`;
   document.querySelectorAll("[data-team-home]").forEach((link) => {
     link.href = homeUrl;
   });

@@ -40,6 +40,10 @@ const projectPageTranslations = {
     weldingDescription: "Marine and industrial welding work.",
     dredgingTitle: "Dredging Works",
     dredgingDescription: "Dredging vessels and waterway clearing operations.",
+    divingTitle: "Diving Operations Works",
+    divingDescription: "Commercial diving and underwater inspection, cutting, and repair operations.",
+    electromechanicalTitle: "Electromechanical Works",
+    electromechanicalDescription: "Marine and industrial electromechanical installations and maintenance.",
   },
   ar: {
     brandSub: "للمقاولات والخدمات البحرية والتوريدات",
@@ -82,6 +86,10 @@ const projectPageTranslations = {
     weldingDescription: "أعمال اللحام البحرية والصناعية.",
     dredgingTitle: "أعمال التكريك",
     dredgingDescription: "أعمال التكريك وإزالة الرواسب من المجاري المائية.",
+    divingTitle: "أعمال الغطس",
+    divingDescription: "أعمال الغطس التجاري وفحص وقطع وإصلاح المنشآت تحت الماء.",
+    electromechanicalTitle: "الأعمال الكهروميكانيكية",
+    electromechanicalDescription: "تركيبات وصيانة كهروميكانيكية بحرية وصناعية.",
   }
 };
 
@@ -109,6 +117,18 @@ const projectPageData = {
     titleKey: "weldingTitle",
     descriptionKey: "weldingDescription",
     imageFolder: "Welding works"
+  },
+  diving: {
+    reference: "05",
+    titleKey: "divingTitle",
+    descriptionKey: "divingDescription",
+    imageFolder: "Diving operations works"
+  },
+  electromechanical: {
+    reference: "06",
+    titleKey: "electromechanicalTitle",
+    descriptionKey: "electromechanicalDescription",
+    imageFolder: "Electromechanical works"
   }
 };
 
