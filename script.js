@@ -928,10 +928,43 @@ function copyText(text) {
   document.body.removeChild(temp);
 }
 
-function handleFormSubmit(e) {
+async function handleFormSubmit(e) {
   e.preventDefault();
-  e.target.reset();
-  showToast(translations[currentLang].toast_sent);
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const val = (id) => document.getElementById(id).value;
+  if (btn) btn.disabled = true;
+
+  try {
+    // إرسال البيانات على info@beaver-cms.com عبر Web3Forms
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: "a6cef653-a0ed-43a3-8939-314064427fd4",
+        subject: `New Inquiry - ${val("fService")} - ${val("fName")}`,
+        from_name: "Beaver - Inquiry",
+        replyto: val("fEmail"),
+        "Full Name": val("fName"),
+        Company: val("fOrg"),
+        Email: val("fEmail"),
+        Phone: val("fPhone"),
+        Service: val("fService"),
+        Message: val("fMsg"),
+      }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || `HTTP ${response.status}`);
+    }
+    form.reset();
+    showToast(translations[currentLang].toast_sent);
+  } catch (err) {
+    console.error("Email error:", err);
+    showToast("Error: " + err.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function updateServicesHorizontalScroll() {
